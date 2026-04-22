@@ -1,4 +1,6 @@
-import type Database from 'better-sqlite3';
+// Schema source for the "Download Snapshot" dump. The runtime schema for D1
+// lives in migrations/0001_init.sql (applied via `pnpm run db:migrate:*`) —
+// keep these two in sync when adding tables or columns.
 
 export const SCHEMA_STATEMENTS = [
 	`CREATE TABLE IF NOT EXISTS projects (
@@ -42,14 +44,3 @@ export const SCHEMA_STATEMENTS = [
 		first_attempt_at TEXT NOT NULL DEFAULT (datetime('now'))
 	)`
 ];
-
-let initialized = false;
-
-export function ensureSchema(db: Database.Database): void {
-	if (initialized) return;
-	const apply = db.transaction(() => {
-		for (const sql of SCHEMA_STATEMENTS) db.prepare(sql).run();
-	});
-	apply();
-	initialized = true;
-}

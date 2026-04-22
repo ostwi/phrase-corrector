@@ -1,4 +1,3 @@
-import type Database from 'better-sqlite3';
 import { SCHEMA_STATEMENTS } from './db.js';
 
 const ALL_TABLES = ['projects', 'project_locales', 'suggestions', 'settings', 'login_attempts'] as const;
@@ -22,13 +21,13 @@ function normalizeSchemaStatement(sql: string): string {
 	return sql.replace(/\s+/g, ' ').trim() + ';';
 }
 
-export function exportDump(db: Database.Database): string {
+export async function exportDump(db: D1Database): Promise<string> {
 	const lines: string[] = [];
 	const now = new Date().toISOString();
 
 	lines.push(`-- Phrase Corrector database snapshot`);
 	lines.push(`-- Generated: ${now}`);
-	lines.push(`-- Restore with: sqlite3 <path-to-db> < <this-file>.sql`);
+	lines.push(`-- Restore with: wrangler d1 execute phrase-corrector-db --file=<this-file>.sql`);
 	lines.push('');
 	lines.push('PRAGMA foreign_keys = OFF;');
 	lines.push('BEGIN TRANSACTION;');
@@ -44,9 +43,15 @@ export function exportDump(db: Database.Database): string {
 	}
 	lines.push('');
 
-	for (const table of DATA_TABLES) {
-		const rows = db.prepare(`SELECT * FROM ${table}`).all() as Record<string, unknown>[];
-		if (rows.length === 0) continue;
+	const results = await Promise.all(
+		DATA_TABLES.map((table) =>
+			db.prepare(`SELECT * FROM ${table}`).all<Record<string, unknown>>()
+		)
+	);
+
+	DATA_TABLES.forEach((table, idx) => {
+		const rows = results[idx].results;
+		if (rows.length === 0) return;
 
 		lines.push(`-- ${table} (${rows.length} row${rows.length === 1 ? '' : 's'})`);
 		const columns = Object.keys(rows[0]);
@@ -57,7 +62,7 @@ export function exportDump(db: Database.Database): string {
 			lines.push(`INSERT INTO ${table} (${colList}) VALUES (${values});`);
 		}
 		lines.push('');
-	}
+	});
 
 	lines.push('COMMIT;');
 	lines.push('PRAGMA foreign_keys = ON;');

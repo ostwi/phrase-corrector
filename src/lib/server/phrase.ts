@@ -1,4 +1,3 @@
-import type Database from 'better-sqlite3';
 import {
 	getSetting,
 	getAcceptedUnsynced,
@@ -170,8 +169,8 @@ export class PhraseClient {
 	}
 }
 
-export function createPhraseClient(db: Database.Database): PhraseClient | null {
-	const token = getSetting(db, 'api_token');
+export async function createPhraseClient(db: D1Database): Promise<PhraseClient | null> {
+	const token = await getSetting(db, 'api_token');
 	if (!token) return null;
 	return new PhraseClient(token);
 }
@@ -201,13 +200,13 @@ async function pushOne(
 	return { status: 'synced', keyId: key.id, translationId: translation.id };
 }
 
-export async function syncAccepted(db: Database.Database, projectSlug: string, language: string): Promise<SyncResult> {
-	const token = getSetting(db, 'api_token');
+export async function syncAccepted(db: D1Database, projectSlug: string, language: string): Promise<SyncResult> {
+	const token = await getSetting(db, 'api_token');
 	if (!token) {
 		throw new Error('Phrase API token not configured. Set it in Settings.');
 	}
 
-	const project = getProject(db, projectSlug);
+	const project = await getProject(db, projectSlug);
 	if (!project) {
 		throw new Error(`Project "${projectSlug}" not found.`);
 	}
@@ -215,14 +214,14 @@ export async function syncAccepted(db: Database.Database, projectSlug: string, l
 		throw new Error(`Phrase project ID not configured for "${projectSlug}". Set it in Settings.`);
 	}
 
-	const locales = getProjectLocales(db, projectSlug);
+	const locales = await getProjectLocales(db, projectSlug);
 	const locale = locales.find((l) => l.language === language);
 	if (!locale?.phrase_locale_id) {
 		throw new Error(`Phrase locale ID not configured for "${projectSlug}/${language}". Set it in Settings.`);
 	}
 
 	const client = new PhraseClient(token);
-	const suggestions = getAcceptedUnsynced(db, projectSlug, language);
+	const suggestions = await getAcceptedUnsynced(db, projectSlug, language);
 
 	const result: SyncResult = { total: suggestions.length, synced: 0, skipped: 0, errors: [] };
 
@@ -253,7 +252,7 @@ export async function syncAccepted(db: Database.Database, projectSlug: string, l
 				result.skipped++;
 				result.errors.push({ key: suggestion.key, error: outcome.reason });
 			} else {
-				markSynced(db, suggestion.id, outcome.keyId, outcome.translationId);
+				await markSynced(db, suggestion.id, outcome.keyId, outcome.translationId);
 				result.synced++;
 				consecutiveErrors = 0;
 			}
@@ -280,17 +279,17 @@ function pickSource(suggestion: {
 }
 
 export async function syncExplicit(
-	db: Database.Database,
+	db: D1Database,
 	projectSlug: string,
 	source: PushSource,
 	items: PushItem[]
 ): Promise<SyncResult> {
-	const token = getSetting(db, 'api_token');
+	const token = await getSetting(db, 'api_token');
 	if (!token) {
 		throw new Error('Phrase API token not configured. Set it in Settings.');
 	}
 
-	const project = getProject(db, projectSlug);
+	const project = await getProject(db, projectSlug);
 	if (!project) {
 		throw new Error(`Project "${projectSlug}" not found.`);
 	}
@@ -298,7 +297,7 @@ export async function syncExplicit(
 		throw new Error(`Phrase project ID not configured for "${projectSlug}". Set it in Settings.`);
 	}
 
-	const locales = getProjectLocales(db, projectSlug);
+	const locales = await getProjectLocales(db, projectSlug);
 	const localeByLanguage = new Map(locales.map((l) => [l.language, l]));
 
 	const client = new PhraseClient(token);
@@ -326,7 +325,7 @@ export async function syncExplicit(
 			continue;
 		}
 
-		const suggestion = getSuggestionByKey(db, projectSlug, item.language, item.key);
+		const suggestion = await getSuggestionByKey(db, projectSlug, item.language, item.key);
 		if (!suggestion) {
 			result.skipped++;
 			result.errors.push({ key: label, error: 'No local entry for this key/language' });
@@ -354,7 +353,7 @@ export async function syncExplicit(
 				result.errors.push({ key: label, error: outcome.reason });
 			} else {
 				if (suggestion.status === 'accepted') {
-					markSynced(db, suggestion.id, outcome.keyId, outcome.translationId);
+					await markSynced(db, suggestion.id, outcome.keyId, outcome.translationId);
 				}
 				result.synced++;
 				consecutiveErrors = 0;

@@ -1,10 +1,9 @@
-import type Database from 'better-sqlite3';
 import type {
 	Suggestion, SuggestionFilters, SuggestionImport, DashboardStats,
 	Project, ProjectLocale, ProjectWithLocales
 } from '../types.js';
 
-type SqlParam = string | number | null | bigint;
+type SqlParam = string | number | null;
 
 // ─── Helpers ────────────────────────────────────────────────
 
@@ -18,12 +17,21 @@ const ALLOWED_SUGGESTION_FIELDS = new Set([
 
 const ALLOWED_PROJECT_FIELDS = new Set(['name', 'phrase_project_id']);
 
+// D1 batch has a practical limit on statements per call — chunk large imports.
+const BATCH_CHUNK_SIZE = 100;
+
+function chunk<T>(items: T[], size: number): T[][] {
+	const out: T[][] = [];
+	for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+	return out;
+}
+
 // ─── Suggestions ────────────────────────────────────────────
 
-export function getSuggestions(
-	db: Database.Database,
+export async function getSuggestions(
+	db: D1Database,
 	filters: SuggestionFilters = {}
-): { items: Suggestion[]; total: number } {
+): Promise<{ items: Suggestion[]; total: number }> {
 	const { status = 'all', search = '', page = 1, per_page = 20, synced = 'all', project, language } = filters;
 
 	const conditions: string[] = [];
@@ -54,62 +62,64 @@ export function getSuggestions(
 
 	const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
-	const countRow = db.prepare(`SELECT COUNT(*) as count FROM suggestions ${where}`).get(...params) as { count: number } | undefined;
+	const countRow = await db.prepare(`SELECT COUNT(*) as count FROM suggestions ${where}`)
+		.bind(...params).first<{ count: number }>();
 	const total = countRow?.count ?? 0;
 
 	const offset = (page - 1) * per_page;
-	const items = db.prepare(
+	const itemsResult = await db.prepare(
 		`SELECT * FROM suggestions ${where} ORDER BY id ASC LIMIT ? OFFSET ?`
-	).all(...params, per_page, offset) as Suggestion[];
+	).bind(...params, per_page, offset).all<Suggestion>();
 
-	return { items, total };
+	return { items: itemsResult.results, total };
 }
 
-export function getSuggestionById(db: Database.Database, id: number): Suggestion | null {
-	return (db.prepare('SELECT * FROM suggestions WHERE id = ?').get(id) as Suggestion | undefined) ?? null;
+export async function getSuggestionById(db: D1Database, id: number): Promise<Suggestion | null> {
+	return (await db.prepare('SELECT * FROM suggestions WHERE id = ?').bind(id).first<Suggestion>()) ?? null;
 }
 
-export function getSuggestionByKey(
-	db: Database.Database,
+export async function getSuggestionByKey(
+	db: D1Database,
 	project: string,
 	language: string,
 	key: string
-): Suggestion | null {
-	return (db.prepare(
+): Promise<Suggestion | null> {
+	return (await db.prepare(
 		'SELECT * FROM suggestions WHERE project = ? AND language = ? AND key = ?'
-	).get(project, language, key) as Suggestion | undefined) ?? null;
+	).bind(project, language, key).first<Suggestion>()) ?? null;
 }
 
-export function getSuggestionsForKeys(
-	db: Database.Database,
+export async function getSuggestionsForKeys(
+	db: D1Database,
 	project: string,
 	keys: string[]
-): Suggestion[] {
+): Promise<Suggestion[]> {
 	if (keys.length === 0) return [];
 	const placeholders = keys.map(() => '?').join(',');
-	return db.prepare(
+	const result = await db.prepare(
 		`SELECT * FROM suggestions WHERE project = ? AND key IN (${placeholders})`
-	).all(project, ...keys) as Suggestion[];
+	).bind(project, ...keys).all<Suggestion>();
+	return result.results;
 }
 
-export function searchSuggestionKeys(
-	db: Database.Database,
+export async function searchSuggestionKeys(
+	db: D1Database,
 	project: string,
 	query: string,
 	limit = 50
-): string[] {
+): Promise<string[]> {
 	const s = `%${escapeLike(query)}%`;
-	const rows = db.prepare(
+	const result = await db.prepare(
 		`SELECT DISTINCT key FROM suggestions WHERE project = ? AND key LIKE ? ESCAPE '\\' ORDER BY key ASC LIMIT ?`
-	).all(project, s, limit) as { key: string }[];
-	return rows.map((r) => r.key);
+	).bind(project, s, limit).all<{ key: string }>();
+	return result.results.map((r) => r.key);
 }
 
-export function updateSuggestion(
-	db: Database.Database,
+export async function updateSuggestion(
+	db: D1Database,
 	id: number,
 	patch: Record<string, string | null>
-): void {
+): Promise<void> {
 	const sets: string[] = [];
 	const params: SqlParam[] = [];
 
@@ -122,53 +132,55 @@ export function updateSuggestion(
 
 	if (sets.length > 0) {
 		params.push(id);
-		db.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).run(...params);
+		await db.prepare(`UPDATE suggestions SET ${sets.join(', ')} WHERE id = ?`).bind(...params).run();
 	}
 }
 
-export function bulkUpdateStatus(
-	db: Database.Database,
+export async function bulkUpdateStatus(
+	db: D1Database,
 	ids: number[],
 	status: 'accepted' | 'declined'
-): number {
+): Promise<number> {
 	const placeholders = ids.map(() => '?').join(',');
 
 	if (status === 'accepted') {
-		const result = db.prepare(
+		const result = await db.prepare(
 			`UPDATE suggestions SET status = 'accepted', final_target = suggested_target WHERE id IN (${placeholders}) AND status != 'accepted'`
-		).run(...ids);
-		return result.changes;
+		).bind(...ids).run();
+		return result.meta.changes ?? 0;
 	}
 
-	const result = db.prepare(
+	const result = await db.prepare(
 		`UPDATE suggestions SET status = ? WHERE id IN (${placeholders})`
-	).run(status, ...ids);
-	return result.changes;
+	).bind(status, ...ids).run();
+	return result.meta.changes ?? 0;
 }
 
-export function importSuggestions(
-	db: Database.Database,
+export async function importSuggestions(
+	db: D1Database,
 	data: SuggestionImport[],
 	project: string,
 	language: string
-): number {
-	const insert = db.prepare(
-		`INSERT OR IGNORE INTO suggestions (project, language, key, en, current_target, issue, suggested_target) VALUES (?, ?, ?, ?, ?, ?, ?)`
-	);
+): Promise<number> {
+	if (data.length === 0) return 0;
 
-	const tx = db.transaction((items: SuggestionImport[]) => {
-		let changes = 0;
-		for (const item of items) {
-			const r = insert.run(project, language, item.key, item.en, item.current, item.issue, item.suggested);
-			changes += r.changes;
+	const sql = `INSERT OR IGNORE INTO suggestions (project, language, key, en, current_target, issue, suggested_target) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+	let changes = 0;
+
+	for (const batch of chunk(data, BATCH_CHUNK_SIZE)) {
+		const stmts = batch.map((item) =>
+			db.prepare(sql).bind(project, language, item.key, item.en, item.current, item.issue, item.suggested)
+		);
+		const results = await db.batch(stmts);
+		for (const r of results) {
+			changes += r.meta.changes ?? 0;
 		}
-		return changes;
-	});
+	}
 
-	return tx(data);
+	return changes;
 }
 
-export function getStats(db: Database.Database, project?: string, language?: string): DashboardStats {
+export async function getStats(db: D1Database, project?: string, language?: string): Promise<DashboardStats> {
 	const conditions: string[] = [];
 	const params: SqlParam[] = [];
 
@@ -183,18 +195,18 @@ export function getStats(db: Database.Database, project?: string, language?: str
 
 	const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
-	const rows = db.prepare(
+	const rowsResult = await db.prepare(
 		`SELECT status, COUNT(*) as count FROM suggestions ${where} GROUP BY status`
-	).all(...params) as { status: string; count: number }[];
+	).bind(...params).all<{ status: string; count: number }>();
 
 	const syncedWhere = where ? `${where} AND synced_at IS NOT NULL` : 'WHERE synced_at IS NOT NULL';
-	const syncedRow = db.prepare(
+	const syncedRow = await db.prepare(
 		`SELECT COUNT(*) as count FROM suggestions ${syncedWhere}`
-	).get(...params) as { count: number } | undefined;
+	).bind(...params).first<{ count: number }>();
 
 	const stats: DashboardStats = { total: 0, pending: 0, accepted: 0, declined: 0, synced: syncedRow?.count ?? 0 };
 
-	for (const row of rows) {
+	for (const row of rowsResult.results) {
 		stats.total += row.count;
 		if (row.status === 'pending') stats.pending = row.count;
 		if (row.status === 'accepted') stats.accepted = row.count;
@@ -204,7 +216,7 @@ export function getStats(db: Database.Database, project?: string, language?: str
 	return stats;
 }
 
-export function getTotalCount(db: Database.Database, project?: string, language?: string): number {
+export async function getTotalCount(db: D1Database, project?: string, language?: string): Promise<number> {
 	const conditions: string[] = [];
 	const params: SqlParam[] = [];
 
@@ -218,35 +230,52 @@ export function getTotalCount(db: Database.Database, project?: string, language?
 	}
 
 	const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-	const row = db.prepare(`SELECT COUNT(*) as count FROM suggestions ${where}`).get(...params) as { count: number } | undefined;
+	const row = await db.prepare(`SELECT COUNT(*) as count FROM suggestions ${where}`)
+		.bind(...params).first<{ count: number }>();
 	return row?.count ?? 0;
 }
 
-export function getAcceptedUnsynced(db: Database.Database, project: string, language: string): Suggestion[] {
-	return db.prepare(
+export async function getAcceptedUnsynced(db: D1Database, project: string, language: string): Promise<Suggestion[]> {
+	const result = await db.prepare(
 		`SELECT * FROM suggestions WHERE status = 'accepted' AND synced_at IS NULL AND project = ? AND language = ? ORDER BY id ASC`
-	).all(project, language) as Suggestion[];
+	).bind(project, language).all<Suggestion>();
+	return result.results;
 }
 
-export function markSynced(db: Database.Database, id: number, phraseKeyId: string, phraseTranslationId: string): void {
-	db.prepare(
+export async function getAcceptedForExport(
+	db: D1Database,
+	project: string,
+	language: string
+): Promise<{ key: string; value: string }[]> {
+	const result = await db.prepare(
+		`SELECT key, COALESCE(final_target, suggested_target) AS value
+		   FROM suggestions
+		  WHERE project = ? AND language = ? AND status = 'accepted'
+		  ORDER BY key ASC`
+	).bind(project, language).all<{ key: string; value: string }>();
+	return result.results;
+}
+
+export async function markSynced(db: D1Database, id: number, phraseKeyId: string, phraseTranslationId: string): Promise<void> {
+	await db.prepare(
 		`UPDATE suggestions SET synced_at = datetime('now'), phrase_key_id = ?, phrase_translation_id = ? WHERE id = ?`
-	).run(phraseKeyId, phraseTranslationId, id);
+	).bind(phraseKeyId, phraseTranslationId, id).run();
 }
 
-export function clearSuggestions(
-	db: Database.Database,
+export async function clearSuggestions(
+	db: D1Database,
 	project: string,
 	language?: string
-): number {
+): Promise<number> {
 	const sql = language
 		? 'DELETE FROM suggestions WHERE project = ? AND language = ?'
 		: 'DELETE FROM suggestions WHERE project = ?';
 	const params: SqlParam[] = language ? [project, language] : [project];
-	return db.prepare(sql).run(...params).changes;
+	const result = await db.prepare(sql).bind(...params).run();
+	return result.meta.changes ?? 0;
 }
 
-export function resetAllStatuses(db: Database.Database, project?: string, language?: string): void {
+export async function resetAllStatuses(db: D1Database, project?: string, language?: string): Promise<void> {
 	const conditions: string[] = [];
 	const params: SqlParam[] = [];
 
@@ -261,60 +290,57 @@ export function resetAllStatuses(db: Database.Database, project?: string, langua
 
 	const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
-	db.prepare(
+	await db.prepare(
 		`UPDATE suggestions SET status = 'pending', final_target = NULL, edited_at = NULL, synced_at = NULL, phrase_key_id = NULL, phrase_translation_id = NULL ${where}`
-	).run(...params);
+	).bind(...params).run();
 }
 
 // ─── Settings ───────────────────────────────────────────────
 
-export function getSetting(db: Database.Database, key: string): string | null {
-	const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key) as { value: string } | undefined;
+export async function getSetting(db: D1Database, key: string): Promise<string | null> {
+	const row = await db.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
 	return row?.value ?? null;
 }
 
-export function setSetting(db: Database.Database, key: string, value: string): void {
-	db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(key, value);
+export async function setSetting(db: D1Database, key: string, value: string): Promise<void> {
+	await db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').bind(key, value).run();
 }
 
-export function getAllSettings(db: Database.Database): Record<string, string> {
-	const rows = db.prepare('SELECT key, value FROM settings').all() as { key: string; value: string }[];
-	const result: Record<string, string> = {};
-	for (const row of rows) {
-		result[row.key] = row.value;
+export async function getAllSettings(db: D1Database): Promise<Record<string, string>> {
+	const result = await db.prepare('SELECT key, value FROM settings').all<{ key: string; value: string }>();
+	const out: Record<string, string> = {};
+	for (const row of result.results) {
+		out[row.key] = row.value;
 	}
-	return result;
+	return out;
 }
 
 // ─── Projects ───────────────────────────────────────────────
 
-export function getProjects(db: Database.Database): Project[] {
-	return db.prepare('SELECT * FROM projects ORDER BY created_at ASC').all() as Project[];
+export async function getProjects(db: D1Database): Promise<Project[]> {
+	const result = await db.prepare('SELECT * FROM projects ORDER BY created_at ASC').all<Project>();
+	return result.results;
 }
 
-export function getProject(db: Database.Database, id: string): Project | null {
-	return (db.prepare('SELECT * FROM projects WHERE id = ?').get(id) as Project | undefined) ?? null;
+export async function getProject(db: D1Database, id: string): Promise<Project | null> {
+	return (await db.prepare('SELECT * FROM projects WHERE id = ?').bind(id).first<Project>()) ?? null;
 }
 
-export function ensureProject(db: Database.Database, id: string, name: string): void {
-	db.prepare(
+export async function ensureProject(db: D1Database, id: string, name: string): Promise<void> {
+	await db.prepare(
 		'INSERT OR IGNORE INTO projects (id, name) VALUES (?, ?)'
-	).run(id, name);
+	).bind(id, name).run();
 }
 
-export function renameProject(db: Database.Database, oldId: string, newId: string): void {
-	const updateSuggestions = db.prepare('UPDATE suggestions SET project = ? WHERE project = ?');
-	const updateLocales = db.prepare('UPDATE project_locales SET project_id = ? WHERE project_id = ?');
-	const updateProjects = db.prepare('UPDATE projects SET id = ? WHERE id = ?');
-
-	db.transaction(() => {
-		updateSuggestions.run(newId, oldId);
-		updateLocales.run(newId, oldId);
-		updateProjects.run(newId, oldId);
-	})();
+export async function renameProject(db: D1Database, oldId: string, newId: string): Promise<void> {
+	await db.batch([
+		db.prepare('UPDATE suggestions SET project = ? WHERE project = ?').bind(newId, oldId),
+		db.prepare('UPDATE project_locales SET project_id = ? WHERE project_id = ?').bind(newId, oldId),
+		db.prepare('UPDATE projects SET id = ? WHERE id = ?').bind(newId, oldId)
+	]);
 }
 
-export function updateProject(db: Database.Database, id: string, patch: Record<string, string | null>): void {
+export async function updateProject(db: D1Database, id: string, patch: Record<string, string | null>): Promise<void> {
 	const sets: string[] = [];
 	const params: SqlParam[] = [];
 
@@ -327,70 +353,77 @@ export function updateProject(db: Database.Database, id: string, patch: Record<s
 
 	if (sets.length > 0) {
 		params.push(id);
-		db.prepare(`UPDATE projects SET ${sets.join(', ')} WHERE id = ?`).run(...params);
+		await db.prepare(`UPDATE projects SET ${sets.join(', ')} WHERE id = ?`).bind(...params).run();
 	}
 }
 
-export function deleteProject(db: Database.Database, id: string): void {
-	const deleteSuggestions = db.prepare('DELETE FROM suggestions WHERE project = ?');
-	const deleteLocales = db.prepare('DELETE FROM project_locales WHERE project_id = ?');
-	const deleteProjects = db.prepare('DELETE FROM projects WHERE id = ?');
-
-	db.transaction(() => {
-		deleteSuggestions.run(id);
-		deleteLocales.run(id);
-		deleteProjects.run(id);
-	})();
+export async function deleteProject(db: D1Database, id: string): Promise<void> {
+	await db.batch([
+		db.prepare('DELETE FROM suggestions WHERE project = ?').bind(id),
+		db.prepare('DELETE FROM project_locales WHERE project_id = ?').bind(id),
+		db.prepare('DELETE FROM projects WHERE id = ?').bind(id)
+	]);
 }
 
 // ─── Project Locales ────────────────────────────────────────
 
-export function getProjectLocales(db: Database.Database, projectId: string): ProjectLocale[] {
-	return db.prepare(
+export async function getProjectLocales(db: D1Database, projectId: string): Promise<ProjectLocale[]> {
+	const result = await db.prepare(
 		'SELECT * FROM project_locales WHERE project_id = ? ORDER BY language ASC'
-	).all(projectId) as ProjectLocale[];
+	).bind(projectId).all<ProjectLocale>();
+	return result.results;
 }
 
-export function setProjectLocale(db: Database.Database, projectId: string, language: string, phraseLocaleId?: string): void {
-	db.prepare(
+export async function setProjectLocale(db: D1Database, projectId: string, language: string, phraseLocaleId?: string): Promise<void> {
+	// If phraseLocaleId is undefined, preserve any existing mapping via COALESCE —
+	// importing a file should not wipe out a previously-configured Phrase locale.
+	if (phraseLocaleId === undefined) {
+		await db.prepare(
+			`INSERT INTO project_locales (project_id, language, phrase_locale_id)
+			 VALUES (?, ?, NULL)
+			 ON CONFLICT(project_id, language) DO NOTHING`
+		).bind(projectId, language).run();
+		return;
+	}
+	await db.prepare(
 		'INSERT OR REPLACE INTO project_locales (project_id, language, phrase_locale_id) VALUES (?, ?, ?)'
-	).run(projectId, language, phraseLocaleId ?? null);
+	).bind(projectId, language, phraseLocaleId).run();
 }
 
-export function removeProjectLocale(db: Database.Database, projectId: string, language: string): void {
-	const deleteSuggestions = db.prepare('DELETE FROM suggestions WHERE project = ? AND language = ?');
-	const deleteLocale = db.prepare('DELETE FROM project_locales WHERE project_id = ? AND language = ?');
-
-	db.transaction(() => {
-		deleteSuggestions.run(projectId, language);
-		deleteLocale.run(projectId, language);
-	})();
+export async function removeProjectLocale(db: D1Database, projectId: string, language: string): Promise<void> {
+	await db.batch([
+		db.prepare('DELETE FROM suggestions WHERE project = ? AND language = ?').bind(projectId, language),
+		db.prepare('DELETE FROM project_locales WHERE project_id = ? AND language = ?').bind(projectId, language)
+	]);
 }
 
-export function getAllProjectsWithLocales(db: Database.Database): ProjectWithLocales[] {
-	const projects = getProjects(db);
-	const allLocales = db.prepare('SELECT * FROM project_locales ORDER BY language ASC').all() as ProjectLocale[];
+export async function getAllProjectsWithLocales(db: D1Database): Promise<ProjectWithLocales[]> {
+	const [projects, allLocalesResult] = await Promise.all([
+		getProjects(db),
+		db.prepare('SELECT * FROM project_locales ORDER BY language ASC').all<ProjectLocale>()
+	]);
 
 	return projects.map((p) => ({
 		...p,
-		locales: allLocales.filter((l) => l.project_id === p.id)
+		locales: allLocalesResult.results.filter((l) => l.project_id === p.id)
 	}));
 }
 
 // ─── Rate Limiting ─────────────────────────────────────────
 
-export function getLoginAttempts(db: Database.Database, ip: string): { attempts: number; first_attempt_at: string } | null {
-	return (db.prepare('SELECT attempts, first_attempt_at FROM login_attempts WHERE ip = ?').get(ip) as { attempts: number; first_attempt_at: string } | undefined) ?? null;
+export async function getLoginAttempts(db: D1Database, ip: string): Promise<{ attempts: number; first_attempt_at: string } | null> {
+	return (await db.prepare('SELECT attempts, first_attempt_at FROM login_attempts WHERE ip = ?')
+		.bind(ip).first<{ attempts: number; first_attempt_at: string }>()) ?? null;
 }
 
-export function recordFailedLogin(db: Database.Database, ip: string): void {
-	db.prepare(
+export async function recordFailedLogin(db: D1Database, ip: string): Promise<void> {
+	await db.prepare(
 		`INSERT INTO login_attempts (ip, attempts, first_attempt_at)
 		 VALUES (?, 1, datetime('now'))
 		 ON CONFLICT(ip) DO UPDATE SET attempts = attempts + 1`
-	).run(ip);
+	).bind(ip).run();
 }
 
-export function clearLoginAttempts(db: Database.Database, ip: string): void {
-	db.prepare('DELETE FROM login_attempts WHERE ip = ?').run(ip);
+export async function clearLoginAttempts(db: D1Database, ip: string): Promise<void> {
+	await db.prepare('DELETE FROM login_attempts WHERE ip = ?').bind(ip).run();
 }

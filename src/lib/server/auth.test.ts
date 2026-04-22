@@ -1,15 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { deriveSessionToken } from './auth.js';
 
-// Mock import.meta.env.DEV to false so the wrangler proxy block is skipped
-vi.stubEnv('DEV', false);
-
-// We test the auth logic by re-implementing the same checks the hook performs,
-// since importing hooks.server.ts directly triggers top-level wrangler imports.
-// Instead, we extract and test the auth decision logic.
-
-// This mirrors the logic in hooks.server.ts handle function
-// Cookie is now compared against a derived session token, not the raw secret
+// We test the auth decision logic by re-implementing the checks the hook
+// performs — that lets us drive every branch with simple plain-old-data inputs
+// instead of having to spin up a SvelteKit event object.
 async function authCheck(opts: {
 	pathname: string;
 	secret: string | undefined;

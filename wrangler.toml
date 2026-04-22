@@ -1,0 +1,19 @@
+name = "phrase-corrector"
+compatibility_date = "2026-04-01"
+pages_build_output_dir = ".svelte-kit/cloudflare"
+
+# ─── D1 binding ─────────────────────────────────────────────
+# Create the database once with:
+#   pnpm dlx wrangler d1 create phrase-corrector-db
+# then paste the returned id below (both for local dev and prod).
+[[d1_databases]]
+binding = "DB"
+database_name = "phrase-corrector-db"
+database_id = "669d90ec-f8c3-43e9-9c16-7a62367dd38e"
+migrations_dir = "migrations"
+
+# ─── Environment variables ──────────────────────────────────
+# Local dev reads non-secret vars from here, secrets from .dev.vars.
+# For production, set AUTH_SECRET in the Cloudflare Pages dashboard.
+[vars]
+# (intentionally empty — AUTH_SECRET is a secret, not a plain var)

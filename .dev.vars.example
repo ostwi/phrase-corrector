@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development. This file is gitignored.
+# For production, set these as secrets in the Cloudflare Pages dashboard
+# (Settings → Environment variables → Encrypt).
+
+# Shared secret required for all app access. Leave empty to disable auth locally.
+AUTH_SECRET=

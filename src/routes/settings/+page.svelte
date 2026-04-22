@@ -43,6 +43,15 @@
 		data.projects.find((p: ProjectWithLocales) => p.id === clearProject)?.locales ?? []
 	);
 
+	// Download accepted translations
+	let downloadProject = $state('');
+	let downloadLanguage = $state('');
+	let downloading = $state(false);
+
+	const downloadProjectLocales = $derived(
+		data.projects.find((p: ProjectWithLocales) => p.id === downloadProject)?.locales ?? []
+	);
+
 	async function saveToken() {
 		await fetch('/api/settings', {
 			method: 'POST',
@@ -262,6 +271,33 @@
 			addToast('Clear failed', 'error');
 		} finally {
 			clearing = false;
+		}
+	}
+
+	async function handleDownloadAccepted() {
+		if (!downloadProject || !downloadLanguage) return;
+		downloading = true;
+		try {
+			const qs = new URLSearchParams({
+				project: downloadProject,
+				language: downloadLanguage,
+				status: 'accepted',
+				per_page: '1'
+			});
+			const res = await fetch(`/api/suggestions?${qs}`);
+			const { total } = (await res.json()) as { total: number };
+
+			if (total === 0) {
+				addToast('No accepted translations to download', 'info');
+				return;
+			}
+
+			const url = `/api/accepted?project=${encodeURIComponent(downloadProject)}&language=${encodeURIComponent(downloadLanguage)}`;
+			window.location.href = url;
+		} catch {
+			addToast('Download failed', 'error');
+		} finally {
+			downloading = false;
 		}
 	}
 </script>
@@ -512,6 +548,52 @@
 				>
 					Reset
 				</button>
+			</div>
+
+			<div class="pt-6 border-t border-outline-variant/30 space-y-3">
+				<div>
+					<p class="text-sm font-medium text-on-surface">Download Accepted Translations</p>
+					<p class="text-xs text-on-surface-variant mt-0.5">
+						Export accepted translations as a <code class="font-mono bg-surface-container-high px-1 rounded">{"{ key: value }"}</code> JSON file for a project and language.
+						Includes all accepted entries regardless of whether they have been synced to Phrase.
+					</p>
+				</div>
+				<div class="flex flex-wrap items-end gap-3">
+					<div class="flex-1 min-w-[12rem]">
+						<label for="download-project" class="text-sm font-medium text-on-surface mb-1.5 block">Project</label>
+						<select
+							id="download-project"
+							bind:value={downloadProject}
+							class="w-full px-4 py-2.5 bg-surface-container-highest rounded-[var(--radius-md)] text-sm border border-outline-variant/50 outline-none focus:border-primary cursor-pointer"
+						>
+							<option value="">Select project</option>
+							{#each data.projects as project}
+								<option value={project.id}>{project.name}</option>
+							{/each}
+						</select>
+					</div>
+					<div class="flex-1 min-w-[12rem]">
+						<label for="download-language" class="text-sm font-medium text-on-surface mb-1.5 block">Language</label>
+						<select
+							id="download-language"
+							bind:value={downloadLanguage}
+							disabled={!downloadProject}
+							class="w-full px-4 py-2.5 bg-surface-container-highest rounded-[var(--radius-md)] text-sm border border-outline-variant/50 outline-none focus:border-primary cursor-pointer disabled:opacity-50"
+						>
+							<option value="">Select language</option>
+							{#each downloadProjectLocales as locale}
+								<option value={locale.language}>{locale.language.toUpperCase()}</option>
+							{/each}
+						</select>
+					</div>
+					<button
+						onclick={handleDownloadAccepted}
+						disabled={!downloadProject || !downloadLanguage || downloading}
+						class="shrink-0 px-4 py-2.5 rounded-[var(--radius-full)] text-sm font-medium bg-primary text-on-primary hover:shadow-[var(--shadow-elevation-1)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+					>
+						{downloading ? 'Preparing…' : 'Download'}
+					</button>
+				</div>
 			</div>
 
 			<div class="pt-6 border-t border-outline-variant/30 space-y-3">

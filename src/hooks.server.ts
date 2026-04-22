@@ -13,7 +13,7 @@ async function getSessionToken(secret: string): Promise<string> {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const secret = process.env.AUTH_SECRET;
+	const secret = event.platform?.env.AUTH_SECRET;
 
 	if (!secret) {
 		return resolve(event);

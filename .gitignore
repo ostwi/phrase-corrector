@@ -4,12 +4,11 @@ node_modules
 /build
 /.svelte-kit
 
-# Database (persistent volume in prod, local file in dev)
-data/
-*.sqlite
-*.sqlite-journal
-*.sqlite-wal
-*.sqlite-shm
+#datbase
+/data
+
+# Wrangler / local D1 state
+.wrangler/
 
 # Local translation dumps (input data, not source)
 suggestions/
@@ -23,6 +22,7 @@ Thumbs.db
 .env.*
 !.env.example
 !.env.test
+.dev.vars
 
 # Vite
 vite.config.js.timestamp-*

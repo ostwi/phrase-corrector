@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type Database from 'better-sqlite3';
 import type { Suggestion } from '../types.js';
 
 // Mock queries module
@@ -23,7 +22,7 @@ vi.stubGlobal('fetch', vi.fn());
 import { syncAccepted } from './phrase.js';
 import { getSetting, getProject, getProjectLocales, getAcceptedUnsynced, markSynced } from './queries.js';
 
-const mockDb = {} as unknown as Database.Database;
+const mockDb = {} as unknown as D1Database;
 
 function makeSuggestion(id: number, key: string, overrides: Partial<Suggestion> = {}): Suggestion {
 	return {
@@ -54,17 +53,17 @@ function resp(status: number, body: unknown) {
 }
 
 function setupStandardMocks() {
-	vi.mocked(getSetting).mockReturnValue('test-token');
-	vi.mocked(getProject).mockReturnValue({
+	vi.mocked(getSetting).mockResolvedValue('test-token');
+	vi.mocked(getProject).mockResolvedValue({
 		id: 'test-project',
 		name: 'Test Project',
 		phrase_project_id: 'phrase-proj-1',
 		created_at: '2025-01-01'
 	});
-	vi.mocked(getProjectLocales).mockReturnValue([
+	vi.mocked(getProjectLocales).mockResolvedValue([
 		{ project_id: 'test-project', language: 'de', phrase_locale_id: 'locale-de' }
 	]);
-	vi.mocked(markSynced).mockReturnValue(undefined);
+	vi.mocked(markSynced).mockResolvedValue(undefined);
 }
 
 // Mock the 3 API calls for a successful sync of one suggestion.
@@ -91,23 +90,23 @@ beforeEach(() => {
 describe('syncAccepted', () => {
 	describe('precondition checks', () => {
 		it('throws when API token is not configured', async () => {
-			vi.mocked(getSetting).mockReturnValue(null);
+			vi.mocked(getSetting).mockResolvedValue(null);
 
 			await expect(syncAccepted(mockDb, 'test-project', 'de'))
 				.rejects.toThrow('Phrase API token not configured');
 		});
 
 		it('throws when project is not found', async () => {
-			vi.mocked(getSetting).mockReturnValue('token');
-			vi.mocked(getProject).mockReturnValue(null);
+			vi.mocked(getSetting).mockResolvedValue('token');
+			vi.mocked(getProject).mockResolvedValue(null);
 
 			await expect(syncAccepted(mockDb, 'missing', 'de'))
 				.rejects.toThrow('Project "missing" not found');
 		});
 
 		it('throws when phrase_project_id is not set', async () => {
-			vi.mocked(getSetting).mockReturnValue('token');
-			vi.mocked(getProject).mockReturnValue({
+			vi.mocked(getSetting).mockResolvedValue('token');
+			vi.mocked(getProject).mockResolvedValue({
 				id: 'test', name: 'Test', phrase_project_id: null, created_at: ''
 			});
 
@@ -116,11 +115,11 @@ describe('syncAccepted', () => {
 		});
 
 		it('throws when locale is not configured', async () => {
-			vi.mocked(getSetting).mockReturnValue('token');
-			vi.mocked(getProject).mockReturnValue({
+			vi.mocked(getSetting).mockResolvedValue('token');
+			vi.mocked(getProject).mockResolvedValue({
 				id: 'test', name: 'Test', phrase_project_id: 'pp1', created_at: ''
 			});
-			vi.mocked(getProjectLocales).mockReturnValue([]);
+			vi.mocked(getProjectLocales).mockResolvedValue([]);
 
 			await expect(syncAccepted(mockDb, 'test', 'de'))
 				.rejects.toThrow('Phrase locale ID not configured');
@@ -130,7 +129,7 @@ describe('syncAccepted', () => {
 	describe('successful sync', () => {
 		it('syncs all suggestions and returns correct counts', async () => {
 			setupStandardMocks();
-			vi.mocked(getAcceptedUnsynced).mockReturnValue([
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue([
 				makeSuggestion(1, 'key.one'),
 				makeSuggestion(2, 'key.two')
 			]);
@@ -150,7 +149,7 @@ describe('syncAccepted', () => {
 
 		it('uses final_target when available', async () => {
 			setupStandardMocks();
-			vi.mocked(getAcceptedUnsynced).mockReturnValue([
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue([
 				makeSuggestion(1, 'key.one', { final_target: 'Edited translation' })
 			]);
 
@@ -166,7 +165,7 @@ describe('syncAccepted', () => {
 
 		it('returns empty result when no suggestions to sync', async () => {
 			setupStandardMocks();
-			vi.mocked(getAcceptedUnsynced).mockReturnValue([]);
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue([]);
 
 			const result = await syncAccepted(mockDb, 'test-project', 'de');
 
@@ -179,7 +178,7 @@ describe('syncAccepted', () => {
 	describe('skipped items', () => {
 		it('skips when key not found in Phrase', async () => {
 			setupStandardMocks();
-			vi.mocked(getAcceptedUnsynced).mockReturnValue([
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue([
 				makeSuggestion(1, 'missing.key')
 			]);
 
@@ -195,7 +194,7 @@ describe('syncAccepted', () => {
 
 		it('skips when translation not found for locale', async () => {
 			setupStandardMocks();
-			vi.mocked(getAcceptedUnsynced).mockReturnValue([
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue([
 				makeSuggestion(1, 'key.one')
 			]);
 
@@ -217,7 +216,7 @@ describe('syncAccepted', () => {
 			const suggestions = Array.from({ length: 8 }, (_, i) =>
 				makeSuggestion(i + 1, `key.${i + 1}`)
 			);
-			vi.mocked(getAcceptedUnsynced).mockReturnValue(suggestions);
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue(suggestions);
 
 			// Each call returns a fresh 400 response (non-retryable, throws immediately)
 			vi.mocked(fetch).mockImplementation(() =>
@@ -237,7 +236,7 @@ describe('syncAccepted', () => {
 			const suggestions = Array.from({ length: 7 }, (_, i) =>
 				makeSuggestion(i + 1, `missing.${i + 1}`)
 			);
-			vi.mocked(getAcceptedUnsynced).mockReturnValue(suggestions);
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue(suggestions);
 
 			// findKey always returns empty (key not found) — this is a skip, not an error
 			vi.mocked(fetch).mockImplementation(() =>
@@ -257,7 +256,7 @@ describe('syncAccepted', () => {
 			const suggestions = Array.from({ length: 9 }, (_, i) =>
 				makeSuggestion(i + 1, `key.${i + 1}`)
 			);
-			vi.mocked(getAcceptedUnsynced).mockReturnValue(suggestions);
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue(suggestions);
 
 			const mockFn = vi.mocked(fetch);
 			// 4 failures (1 fetch call each — findKey returns 400)
@@ -284,7 +283,7 @@ describe('syncAccepted', () => {
 			const suggestions = Array.from({ length: 12 }, (_, i) =>
 				makeSuggestion(i + 1, `key.${i + 1}`)
 			);
-			vi.mocked(getAcceptedUnsynced).mockReturnValue(suggestions);
+			vi.mocked(getAcceptedUnsynced).mockResolvedValue(suggestions);
 
 			const mockFn = vi.mocked(fetch);
 			// 4 failures

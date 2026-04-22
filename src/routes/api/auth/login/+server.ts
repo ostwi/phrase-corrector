@@ -7,13 +7,13 @@ import { deriveSessionToken } from '$lib/server/auth.js';
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
 
-export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
-	const secret = process.env.AUTH_SECRET;
+export const POST: RequestHandler = async ({ request, cookies, getClientAddress, platform }) => {
+	const secret = platform?.env.AUTH_SECRET;
 	if (!secret) {
 		throw error(500, 'AUTH_SECRET not configured');
 	}
 
-	const db = getDB();
+	const db = getDB(platform);
 	let ip: string;
 	try {
 		ip = getClientAddress();

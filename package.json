@@ -4,10 +4,14 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
+    "predev": "wrangler d1 migrations apply phrase-corrector-db --local",
     "dev": "vite dev",
     "build": "vite build",
-    "preview": "node build",
-    "start": "node build",
+    "preview": "wrangler pages dev .svelte-kit/cloudflare",
+    "deploy": "pnpm run build && wrangler pages deploy .svelte-kit/cloudflare",
+    "db:migrate:local": "wrangler d1 migrations apply phrase-corrector-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply phrase-corrector-db --remote",
+    "db:reset:local": "rm -rf .wrangler/state/v3/d1",
     "prepare": "svelte-kit sync || echo ''",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,26 +19,25 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "devDependencies": {
-    "@sveltejs/adapter-node": "^5.2.12",
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "@sveltejs/adapter-cloudflare": "^5.0.0",
     "@sveltejs/kit": "^2.50.2",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
-    "@types/better-sqlite3": "^7.6.12",
     "svelte": "^5.54.0",
     "svelte-check": "^4.4.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
-    "vitest": "^4.1.3"
+    "vitest": "^4.1.3",
+    "wrangler": "^4.0.0"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
-    "better-sqlite3": "^12.2.0",
     "tailwindcss": "^4.2.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "better-sqlite3",
       "esbuild",
-      "sharp"
+      "workerd"
     ]
   }
 }
