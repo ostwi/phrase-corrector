@@ -1,0 +1,1304 @@
+[
+  {
+    "key": "Lorem ipsum",
+    "en": "Contacts",
+    "current_pl": "Kontakty",
+    "issue": "Key is literal 'Lorem ipsum' placeholder. Translation is correct for 'Contacts' but the key itself is a leftover.",
+    "suggested_pl": "Kontakty (key should be fixed or entry removed)"
+  },
+  {
+    "key": "aiAssistant.builtinagentsFlipSupportAgentName",
+    "en": "Flip support",
+    "current_pl": "Wsparcie dla klapki",
+    "issue": "'Flip' is a product/brand name and must not be translated. 'Klapka' means a small flap or lid, not the Flip app.",
+    "suggested_pl": "Wsparcie Flip"
+  },
+  {
+    "key": "aiAssistant.createAgentPageAddedConnectorToolsContentTitle",
+    "en": "Tool persmissions",
+    "current_pl": "Prowizje narzędziowe",
+    "issue": "Mistranslation. 'Tool permissions' (even misspelled in English) means uprawnienia do narzędzi, not 'prowizje' (commissions/fees).",
+    "suggested_pl": "Uprawnienia narzędzi"
+  },
+  {
+    "key": "aiAssistant.createAgentPageAgentDetailsModuleAgentDescriptionImputTitle",
+    "en": "Description*",
+    "current_pl": "Opis*.",
+    "issue": "Spurious period after the asterisk — the English has no period and adding one after '*' is incorrect punctuation in a form field label.",
+    "suggested_pl": "Opis*"
+  },
+  {
+    "key": "aiAssistant.createAgentPageAgentDetailsModuleOptimiseWithAIButton",
+    "en": "Optimise with AI",
+    "current_pl": "Optymalizacja za pomocą sztucznej inteligencji",
+    "issue": "Button label should be an imperative/action phrase, not a noun. 'Optymalizacja' is a noun (optimization), not a verb command.",
+    "suggested_pl": "Optymalizuj za pomocą AI"
+  },
+  {
+    "key": "aiAssistant.createAgentPageAgentDetailsModuleWriteWithAIButton",
+    "en": "Write with AI",
+    "current_pl": "Pisanie ze sztuczną inteligencją",
+    "issue": "Button label should use imperative form, not gerund. 'Pisanie' means 'writing' (noun/gerund), not an action command.",
+    "suggested_pl": "Pisz z AI"
+  },
+  {
+    "key": "aiAssistant.createAgentPageBackButton",
+    "en": "Back",
+    "current_pl": "powrót",
+    "issue": "Lowercase first letter in a UI button label — should be capitalized.",
+    "suggested_pl": "Powrót"
+  },
+  {
+    "key": "aiAssistant.createAgentPageConnectorsModuleDeleteDialogueDescription",
+    "en": "his will remove the server from your agent. Any custom tools or data connected to this server will no longer be available.",
+    "current_pl": "spowoduje usunięcie serwera z agenta. Wszelkie niestandardowe narzędzia lub dane połączone z tym serwerem nie będą już dostępne.",
+    "issue": "Translation starts with lowercase 's' because the English source is truncated (missing 'T' at the start of 'This'). Polish translation should begin with a capital letter and properly reflect 'To spowoduje...'",
+    "suggested_pl": "To spowoduje usunięcie serwera z agenta. Wszelkie niestandardowe narzędzia lub dane połączone z tym serwerem nie będą już dostępne."
+  },
+  {
+    "key": "aiAssistant.createAgentPageNewConnectorModuleTestButton",
+    "en": "Test connection",
+    "current_pl": "Połączenie testowe",
+    "issue": "Adjective-noun order reversal — 'Połączenie testowe' means 'a test connection' (noun), not the action 'Test connection'. Button label should be an imperative.",
+    "suggested_pl": "Testuj połączenie"
+  },
+  {
+    "key": "aiAssistant.createAgentPageStatusInactive",
+    "en": "Inactive",
+    "current_pl": "nieaktywny",
+    "issue": "Lowercase first letter — status labels should be capitalized consistently (sibling 'Active' is translated as 'Aktywny' with capital).",
+    "suggested_pl": "Nieaktywny"
+  },
+  {
+    "key": "aiAssistant.createAgentPageUserPermissionsSectionAddUserPopUpAddButton",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation — 'user groups' (grupy użytkowników) was translated as 'członków' (members).",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "aiAssistant.createAgentPageUserPermissionsSectionInteractionAccessSectionUserTableEmptyStateButton",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation — 'user groups' translated as 'członków' (members).",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "aiAssistant.customagentSectionTitle",
+    "en": "Custom agents",
+    "current_pl": "Agenci celni",
+    "issue": "Mistranslation — 'celni' means 'customs' (as in border/tax customs officers). Should be 'niestandardowi' (custom as in bespoke).",
+    "suggested_pl": "Agenci niestandardowi"
+  },
+  {
+    "key": "aiAssistant.customagetsAgentsName",
+    "en": "Custom agents",
+    "current_pl": "Agenci celni",
+    "issue": "Same mistranslation as above — 'celni' means customs agents (border control), not custom/bespoke agents.",
+    "suggested_pl": "Agenci niestandardowi"
+  },
+  {
+    "key": "analytics.devicesAnalyticsTitle",
+    "en": "Devices",
+    "current_pl": "Devices",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Urządzenia"
+  },
+  {
+    "key": "analytics.headingDevices",
+    "en": "Devices analytics",
+    "current_pl": "Devices analytics",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Analityka urządzeń"
+  },
+  {
+    "key": "analytics.headingFeatures",
+    "en": "Feature analytics",
+    "current_pl": "Analiza cech",
+    "issue": "'Features' in a software context means 'funkcje' (features/functions), not 'cechy' (traits/characteristics).",
+    "suggested_pl": "Analityka funkcji"
+  },
+  {
+    "key": "analytics.headingKnowledgeBase",
+    "en": "Knowledge base analytics",
+    "current_pl": "Knowledge base analytics",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Analityka bazy wiedzy"
+  },
+  {
+    "key": "analytics.headingMenuItems",
+    "en": "Menu items analytics",
+    "current_pl": "Menu items analytics",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Analityka elementów menu"
+  },
+  {
+    "key": "analytics.headingUsage",
+    "en": "Usage analytics",
+    "current_pl": "Analityka użytkowników",
+    "issue": "Mistranslation — 'Usage analytics' means analityka użytkowania, not 'analityka użytkowników' (user analytics).",
+    "suggested_pl": "Analityka użytkowania"
+  },
+  {
+    "key": "analytics.knowledgeBaseAnalyticsTitle",
+    "en": "Knowledge Base",
+    "current_pl": "Knowledge Base",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Baza wiedzy"
+  },
+  {
+    "key": "analytics.menuItemsAnalyticsTitle",
+    "en": "Menu Items",
+    "current_pl": "Menu Items",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Elementy menu"
+  },
+  {
+    "key": "analytics.mobileAppTransitionAnalyticsTitle",
+    "en": "App upgrade",
+    "current_pl": "Przejście aplikacji",
+    "issue": "'App upgrade' means aktualizacja aplikacji, not 'przejście' (transition).",
+    "suggested_pl": "Aktualizacja aplikacji"
+  },
+  {
+    "key": "analytics.usersAnalyticsTitle",
+    "en": "Usage",
+    "current_pl": "Użytkownicy",
+    "issue": "Mistranslation — 'Usage' means 'Użytkowanie', not 'Użytkownicy' (Users).",
+    "suggested_pl": "Użytkowanie"
+  },
+  {
+    "key": "apps.appCategoryPayslipLabel",
+    "en": "Payslip",
+    "current_pl": "Payslip",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Pasek wynagrodzeń"
+  },
+  {
+    "key": "channels.allowReactionsFeatureSettingLabel",
+    "en": "Allow reactions",
+    "current_pl": "Zezwalaj na odpowiedź",
+    "issue": "Mistranslation — 'reactions' (emoji reactions) translated as 'odpowiedź' (reply/answer). Should be 'reakcje'.",
+    "suggested_pl": "Zezwalaj na reakcje"
+  },
+  {
+    "key": "channels.bulkUserUpdateApplicableCountMessage",
+    "en": "You can apply this action to {{ applicableUserCount }} of the {{ totalSelectedUserCount }} selected Users",
+    "current_pl": "Tę akcję można zastosować do {{ applicableUserCount }} z {{ totalSelectedUserCount }} wybrani użytkownicy",
+    "issue": "Grammar error — 'wybrani użytkownicy' is nominative case but should be genitive 'wybranych użytkowników' after 'z [liczby]'.",
+    "suggested_pl": "Tę akcję można zastosować do {{ applicableUserCount }} z {{ totalSelectedUserCount }} wybranych użytkowników"
+  },
+  {
+    "key": "channels.channelDetailsDrawerMemberRoleMemberTabLabel",
+    "en": "Member",
+    "current_pl": "członek",
+    "issue": "Lowercase first letter in a tab label — should be capitalized.",
+    "suggested_pl": "Członek"
+  },
+  {
+    "key": "channels.channelDetailsDrawerTabsTypeLabel",
+    "en": "Member Type",
+    "current_pl": "Typ pręta",
+    "issue": "Mistranslation — 'pręta' means 'rod/bar' (as in a metal rod). Should be 'Typ członka'.",
+    "suggested_pl": "Typ członka"
+  },
+  {
+    "key": "channels.channelUserGroupsAdded",
+    "en": "User groups added.",
+    "current_pl": "Członkowie dodani.",
+    "issue": "Mistranslation — 'User groups' translated as 'Członkowie' (Members).",
+    "suggested_pl": "Grupy użytkowników zostały dodane."
+  },
+  {
+    "key": "channels.channelUserGroupsSearchInputLabel",
+    "en": "Search assigned user groups",
+    "current_pl": "Wyszukaj członków kanału",
+    "issue": "Mistranslation — 'assigned user groups' translated as 'członków kanału' (channel members).",
+    "suggested_pl": "Wyszukaj przypisane grupy użytkowników"
+  },
+  {
+    "key": "channels.channelUserGroupsTableDeletionModalPrimaryButtonLabel",
+    "en": "Delete user group(s)",
+    "current_pl": "Usuń użytkowników",
+    "issue": "Mistranslation — 'user group(s)' translated as 'użytkowników' (users) instead of 'grupy użytkowników'.",
+    "suggested_pl": "Usuń grupę użytkowników"
+  },
+  {
+    "key": "channels.channelUserGroupsTableSelectUserGroupInputLabel",
+    "en": "Select user group {{ name }}",
+    "current_pl": "Wybierz użytkownika {{ name }}",
+    "issue": "Mistranslation — 'user group' translated as 'użytkownika' (user). Should be 'grupę użytkowników'.",
+    "suggested_pl": "Wybierz grupę użytkowników {{ name }}"
+  },
+  {
+    "key": "channels.channelUserGroupsTableSelectionToolsMenuLabel",
+    "en": "User group selection actions",
+    "current_pl": "Akcje wyboru członków",
+    "issue": "Mistranslation — 'user group' translated as 'członków' (members).",
+    "suggested_pl": "Akcje wyboru grup użytkowników"
+  },
+  {
+    "key": "channels.channelUserGroupsTableUserGroupOptionsButtonLabel",
+    "en": "Options for user group {{ name }}",
+    "current_pl": "Opcje dla użytkownika {{ name }}",
+    "issue": "Mistranslation — 'user group' translated as 'użytkownika' (a user).",
+    "suggested_pl": "Opcje dla grupy użytkowników {{ name }}"
+  },
+  {
+    "key": "channels.channelsAddMembersModalLabel",
+    "en": "Add members to the \"{{channelName}}\" channel",
+    "current_pl": "Dodaj członków do \"{{channelName}}\" kanał",
+    "issue": "Grammar error — 'kanał' should be in genitive case 'kanału' after 'do'. Word order is also unnatural.",
+    "suggested_pl": "Dodaj członków do kanału \"{{channelName}}\""
+  },
+  {
+    "key": "channels.channelsAddUserGroupsModalLabel",
+    "en": "Add user groups to the \"{{ channelName }}\" channel",
+    "current_pl": "Dodaj członków do \"{{ userGroupName }}\" grupa użytkowników",
+    "issue": "Multiple errors: 'members' instead of 'user groups', wrong variable name (userGroupName instead of channelName), 'grupa użytkowników' in wrong case.",
+    "suggested_pl": "Dodaj grupy użytkowników do kanału \"{{ channelName }}\""
+  },
+  {
+    "key": "channels.channelsAddUserGroupsPrimaryButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation — 'user groups' translated as 'członków' (members).",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "channels.channelsSearchInputLabel",
+    "en": "Search for channels",
+    "current_pl": "Wyszukaj dla kanałów",
+    "issue": "Unnatural Polish — 'wyszukaj dla' is a calque from English. Natural Polish is 'Wyszukaj kanały'.",
+    "suggested_pl": "Wyszukaj kanały"
+  },
+  {
+    "key": "channels.channelsUserGroupsSearchClearButtonLabel",
+    "en": "Reset user group search",
+    "current_pl": "Resetuj wyszukiwanie członków",
+    "issue": "Mistranslation — 'user group search' translated as 'wyszukiwanie członków' (member search).",
+    "suggested_pl": "Resetuj wyszukiwanie grup użytkowników"
+  },
+  {
+    "key": "channels.cropBannerImageModalSkipCropButtonLabel",
+    "en": "Skip cropping",
+    "current_pl": "Kontynuuj bez upraw",
+    "issue": "Mistranslation — 'upraw' means 'crops' (agricultural). Should be 'Kontynuuj bez przycinania'.",
+    "suggested_pl": "Pomiń przycinanie"
+  },
+  {
+    "key": "channels.membersDeletedToast",
+    "en": "Manually assigned users removed",
+    "current_pl": "Ręcznie przypisani użytkownicy usunęli",
+    "issue": "Incorrect verb form — 'usunęli' means 'they removed' (active past tense). Should be passive 'zostali usunięci'.",
+    "suggested_pl": "Ręcznie przypisani użytkownicy zostali usunięci"
+  },
+  {
+    "key": "channels.userGroupsTableCaption",
+    "en": "Table of all assigned user-groups.",
+    "current_pl": "Tabela wszystkich członków kanału",
+    "issue": "Mistranslation — 'assigned user-groups' translated as 'członków kanału' (channel members).",
+    "suggested_pl": "Tabela wszystkich przypisanych grup użytkowników."
+  },
+  {
+    "key": "content.NavigationItemLabel",
+    "en": "Content",
+    "current_pl": "Zawartości",
+    "issue": "Wrong grammatical case — 'Zawartości' is genitive, should be nominative 'Zawartość'.",
+    "suggested_pl": "Zawartość"
+  },
+  {
+    "key": "content.channelsDetailsDrawerAssignTargetUserGroupsButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation — 'user groups' translated as 'członków' (members).",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "content.channelsMembersAddUserGroupsButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation — 'user groups' translated as 'członków' (members).",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "content.channelsMembersTableFilterPopoverLabel",
+    "en": "Filter members",
+    "current_pl": "Członkowie filtra",
+    "issue": "Wrong word order and case. 'Członkowie filtra' means 'Members of the filter' (genitive).",
+    "suggested_pl": "Filtruj członków"
+  },
+  {
+    "key": "content.channelsMembersTableMemberFilterLabel",
+    "en": "Member",
+    "current_pl": "członek",
+    "issue": "Lowercase first letter, inconsistent with other UI labels.",
+    "suggested_pl": "Członek"
+  },
+  {
+    "key": "content.channelsVisibilityUserGroupsTableDeleteAssignmentsConfirmationDescription",
+    "en": "Are you sure you want to delete the {{ count }} selected assignment(s)?",
+    "current_pl": "Czy na pewno chcesz usunąć wybrane przypisania {{ count }} ?",
+    "issue": "The variable {{ count }} is placed at the end. It should be before 'przypisania'.",
+    "suggested_pl": "Czy na pewno chcesz usunąć {{ count }} wybranych przypisań?"
+  },
+  {
+    "key": "content.channelsVisibilityUserGroupsTableDeleteAssignmentsConfirmationLabel",
+    "en": "Delete selected assignments",
+    "current_pl": "Usuwanie wybranych zadań",
+    "issue": "'zadań' means 'tasks', not 'assignments'.",
+    "suggested_pl": "Usuń wybrane przypisania"
+  },
+  {
+    "key": "content.channelsVisibilityUserGroupsTableRemoveSelectedButtonLabel",
+    "en": "Delete selected assignments",
+    "current_pl": "Usuwanie wybranych zadań",
+    "issue": "'zadań' means 'tasks', not 'assignments'. Button should use imperative.",
+    "suggested_pl": "Usuń wybrane przypisania"
+  },
+  {
+    "key": "content.menuItemsAppearancePopoverCopyLight",
+    "en": "Same as light mode",
+    "current_pl": "Taki sam jak tryb oświetlenia",
+    "issue": "'tryb oświetlenia' means 'lighting mode' (like a lamp). Should be 'tryb jasny' (light mode).",
+    "suggested_pl": "Taki sam jak tryb jasny"
+  },
+  {
+    "key": "directory.createUserModalDetailsHeading",
+    "en": "Management & Assignment",
+    "current_pl": "Zarządzanie i zadania",
+    "issue": "'zadania' means 'tasks', not 'assignment'.",
+    "suggested_pl": "Zarządzanie i przypisanie"
+  },
+  {
+    "key": "directory.permissionResourceType_ChannelContent",
+    "en": "Channel Content",
+    "current_pl": "Kanał-Inhalte",
+    "issue": "German word 'Inhalte' (contents) used instead of Polish.",
+    "suggested_pl": "Zawartość kanału"
+  },
+  {
+    "key": "directory.permissionResourceType_RetentionPolicy",
+    "en": "Rentention policy",
+    "current_pl": "Polityka wynajmu",
+    "issue": "'Polityka wynajmu' means 'rental policy'. 'Retention' means data retention.",
+    "suggested_pl": "Polityka przechowywania danych"
+  },
+  {
+    "key": "directory.permissionResourceType_Theme",
+    "en": "Themes",
+    "current_pl": "Tematy",
+    "issue": "'Tematy' means 'topics/subjects'. For UI themes should be 'Motywy'.",
+    "suggested_pl": "Motywy"
+  },
+  {
+    "key": "directory.permission_EDIT_USER_GROUP",
+    "en": "Edit user group",
+    "current_pl": "Pokaż szczegóły",
+    "issue": "Complete mistranslation. 'Pokaż szczegóły' means 'Show details', not 'Edit user group'.",
+    "suggested_pl": "Edytuj grupę użytkowników"
+  },
+  {
+    "key": "directory.permission_MANAGE_MEMBERS_CHANNEL",
+    "en": "Manage Channel Members",
+    "current_pl": "Zarządzanie wspierającymi kanał",
+    "issue": "'wspierającymi' means 'supporters', not 'members'.",
+    "suggested_pl": "Zarządzanie członkami kanału"
+  },
+  {
+    "key": "directory.permission_VIEW_FEATURE_ANALYTICS",
+    "en": "View feature analytics",
+    "current_pl": "Wyświetlanie analizy obiektów",
+    "issue": "'obiektów' means 'objects'. 'Feature' in software context means 'funkcja'.",
+    "suggested_pl": "Wyświetlanie analiz funkcji"
+  },
+  {
+    "key": "directory.permission_VIEW_MEMBERS_CHANNEL",
+    "en": "View Channel Members",
+    "current_pl": "Wyświetlanie wspierających kanał",
+    "issue": "'wspierających' means 'supporters', not 'members'.",
+    "suggested_pl": "Wyświetlanie członków kanału"
+  },
+  {
+    "key": "directory.roleAssignedUsersRemoveSelectedModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.roleAssignedUsersTableSearchPlaceholder",
+    "en": "Search ...",
+    "current_pl": "Szukać...",
+    "issue": "'Szukać' is infinitive, not appropriate for a placeholder. Should be imperative 'Szukaj...'",
+    "suggested_pl": "Szukaj..."
+  },
+  {
+    "key": "directory.roleAssignmentsAddRolesSelectionLabel",
+    "en": "{{ count }} role(s) selected",
+    "current_pl": "wybrane role",
+    "issue": "The count variable {{ count }} is completely missing from the translation.",
+    "suggested_pl": "{{ count }} wybrane role"
+  },
+  {
+    "key": "directory.roleDetailsDrawerResetPermissionsModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter. Button labels should be capitalized.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.roleTableLabelPredefined",
+    "en": "Predefined",
+    "current_pl": "Wstępnie zdefiniowanych",
+    "issue": "Genitive plural form used instead of nominative.",
+    "suggested_pl": "Wstępnie zdefiniowane"
+  },
+  {
+    "key": "directory.userBatchMarkForDeletionModalDescription",
+    "en": "Are you sure you want to delete the selected users? They will be deactivated now and permanently deleted in <b>14 days</b>. You can restore them anytime within this period.",
+    "current_pl": "Czy na pewno chcesz usunąć wybranych użytkowników? Zostaną one teraz dezaktywowane i trwale usunięte w ciągu <b>14 dni</b>. Możesz je przywrócić w dowolnym momencie w tym okresie.",
+    "issue": "Uses neuter gender pronouns ('one'/'je'). Users ('użytkownicy') are masculine, so should be 'oni'/'ich'.",
+    "suggested_pl": "Czy na pewno chcesz usunąć wybranych użytkowników? Zostaną oni teraz dezaktywowani i trwale usunięci w ciągu <b>14 dni</b>. Możesz ich przywrócić w dowolnym momencie w tym okresie."
+  },
+  {
+    "key": "directory.userBatchRestoreModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.userCreatedToast",
+    "en": "User created",
+    "current_pl": "Utworzone przez użytkownika",
+    "issue": "Complete mistranslation. 'Utworzone przez użytkownika' means 'Created by the user'.",
+    "suggested_pl": "Użytkownik został utworzony"
+  },
+  {
+    "key": "directory.userDetailsAuthenticationTabHelpAdminTitle",
+    "en": "Flip for administrator",
+    "current_pl": "Klapka dla administratora",
+    "issue": "'Klapka' means 'flap'. 'Flip' is a product name and should not be translated.",
+    "suggested_pl": "Flip dla administratora"
+  },
+  {
+    "key": "directory.userDetailsChangeExternalIdConfirmationDialogCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.userDetailsDrawerPasswordHeading",
+    "en": "Credentials",
+    "current_pl": "Referencje",
+    "issue": "'Referencje' means 'references' (work references). 'Credentials' should be 'Dane uwierzytelniające'.",
+    "suggested_pl": "Dane uwierzytelniające"
+  },
+  {
+    "key": "directory.userDetailsDrawerRoleHeading",
+    "en": "Management & Assignment",
+    "current_pl": "Zarządzanie i zadania",
+    "issue": "'zadania' means 'tasks', not 'assignment'.",
+    "suggested_pl": "Zarządzanie i przypisanie"
+  },
+  {
+    "key": "directory.userDetailsDrawerTabsLabel",
+    "en": "User detail tabs",
+    "current_pl": "Zakładka z danymi użytownika",
+    "issue": "Typo: 'użytownika' missing 'k'. Also singular 'Zakładka' should be plural 'Zakładki'.",
+    "suggested_pl": "Zakładki z danymi użytkownika"
+  },
+  {
+    "key": "directory.userDetailsLogsAuthenticationEventsTableClientColumnLabel",
+    "en": "Client",
+    "current_pl": "Klienta",
+    "issue": "Genitive case instead of nominative for a column header.",
+    "suggested_pl": "Klient"
+  },
+  {
+    "key": "directory.userDetailsUserGroupsSetPrimaryUserGroupModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.userGroupAddMembersModalLabel",
+    "en": "Add users to the \"{{ userGroupName }}\" user group",
+    "current_pl": "Dodaj użytkowników do \"{{ userGroupName }}\" grupa użytkowników",
+    "issue": "'grupa użytkowników' should be genitive ('grupy użytkowników') after 'do'. Word order wrong.",
+    "suggested_pl": "Dodaj użytkowników do grupy użytkowników \"{{ userGroupName }}\""
+  },
+  {
+    "key": "directory.userGroupArchivingModalWarningLabel",
+    "en": "Archive User Group Explanation",
+    "current_pl": "Wyjaśnienie dla grupy użytkowników archiwum",
+    "issue": "'archiwum' appended incorrectly; the phrase is grammatically wrong.",
+    "suggested_pl": "Wyjaśnienie archiwizacji grupy użytkowników"
+  },
+  {
+    "key": "directory.userGroupDetailsBrandingTabLabel",
+    "en": "Branding",
+    "current_pl": "Marki",
+    "issue": "'Marki' means 'brands', not 'branding'. The loanword 'Branding' is correct in Polish.",
+    "suggested_pl": "Branding"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerBrandingHeading",
+    "en": "Branding",
+    "current_pl": "Marki",
+    "issue": "'Marki' means 'brands', not 'branding'.",
+    "suggested_pl": "Branding"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerBrandingTabLabel",
+    "en": "Branding",
+    "current_pl": "Marki",
+    "issue": "'Marki' means 'brands', not 'branding'.",
+    "suggested_pl": "Branding"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerOwnersHeading",
+    "en": "Owners",
+    "current_pl": "Właścicieli",
+    "issue": "Genitive plural used instead of nominative plural for a heading.",
+    "suggested_pl": "Właściciele"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerOwnersListLabel",
+    "en": "Owners",
+    "current_pl": "Właścicieli",
+    "issue": "Genitive plural used instead of nominative plural.",
+    "suggested_pl": "Właściciele"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerSubgroupsHeading",
+    "en": "Subgroups",
+    "current_pl": "Podgrup",
+    "issue": "Genitive plural used instead of nominative plural for a heading.",
+    "suggested_pl": "Podgrupy"
+  },
+  {
+    "key": "directory.userGroupDetailsDrawerSubgroupsTabLabel",
+    "en": "Subgroups",
+    "current_pl": "Podgrup",
+    "issue": "Genitive plural used instead of nominative plural for a tab label.",
+    "suggested_pl": "Podgrupy"
+  },
+  {
+    "key": "directory.userGroupOwnersInputLabel",
+    "en": "Owners",
+    "current_pl": "Właścicieli",
+    "issue": "Genitive plural used instead of nominative plural.",
+    "suggested_pl": "Właściciele"
+  },
+  {
+    "key": "directory.userGroupPredefinedTypeLabel",
+    "en": "Predefined",
+    "current_pl": "Wstępnie zdefiniowanych",
+    "issue": "Genitive plural form used instead of nominative.",
+    "suggested_pl": "Wstępnie zdefiniowane"
+  },
+  {
+    "key": "directory.userGroupRestoreModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "directory.userGroupRestoreModalPrimaryButtonLabel",
+    "en": "Restore",
+    "current_pl": "Przywrócić",
+    "issue": "Infinitive form used instead of imperative for a button label.",
+    "suggested_pl": "Przywróć"
+  },
+  {
+    "key": "directory.userGroupRuleAddValueButtonLabel",
+    "en": "Add value",
+    "current_pl": "Wartość dodana",
+    "issue": "Mistranslation: 'Wartość dodana' means 'added value' (economic term), not the imperative 'Add value'.",
+    "suggested_pl": "Dodaj wartość"
+  },
+  {
+    "key": "directory.userGroupRuleAttributePlaceholder",
+    "en": "Attribute",
+    "current_pl": "Attribute",
+    "issue": "Left untranslated in English.",
+    "suggested_pl": "Atrybut"
+  },
+  {
+    "key": "directory.userGroupRuleConditionLabel",
+    "en": "Condition",
+    "current_pl": "Stan",
+    "issue": "'Stan' means 'state/status'. The correct word for a logical condition is 'Warunek'.",
+    "suggested_pl": "Warunek"
+  },
+  {
+    "key": "directory.userGroupTableArchiveSelectionButtonLabel",
+    "en": "Archive selected",
+    "current_pl": "Archiwum wybrane",
+    "issue": "'Archiwum' is a noun (archive/repository), not a verb. Should be 'Archiwizuj wybrane'.",
+    "suggested_pl": "Archiwizuj wybrane"
+  },
+  {
+    "key": "directory.userGroupTableEditUserGroupButtonLabel",
+    "en": "Edit user group",
+    "current_pl": "Pokaż szczegóły",
+    "issue": "Mistranslation: 'Pokaż szczegóły' means 'View details', not 'Edit user group'.",
+    "suggested_pl": "Edytuj grupę użytkowników"
+  },
+  {
+    "key": "directory.userTablePendingDeletionEmptyDescription",
+    "en": "Users marked for deletion will be listed here for 14 days before being permanently deleted. During this time, you can choose to restore them if needed.",
+    "current_pl": "Użytkownicy oznaczeni do usunięcia będą tutaj wymienieni przez 14 dni, zanim zostaną trwale usunięci. W tym czasie możesz je przywrócić, jeśli zajdzie taka potrzeba.",
+    "issue": "'je' is wrong pronoun form; 'użytkownicy' (masculine personal) requires 'ich'.",
+    "suggested_pl": "Użytkownicy oznaczeni do usunięcia będą tutaj wymienieni przez 14 dni, zanim zostaną trwale usunięci. W tym czasie możesz ich przywrócić, jeśli zajdzie taka potrzeba."
+  },
+  {
+    "key": "directory.usernameExistsInputErrorMessage",
+    "en": "This username already exists. Please choose another.",
+    "current_pl": "Ta nazwa użytkownika już istnieje. Wybierz inny.",
+    "issue": "'inny' is masculine, but 'nazwa' is feminine — should be 'inną'.",
+    "suggested_pl": "Ta nazwa użytkownika już istnieje. Wybierz inną."
+  },
+  {
+    "key": "global.backButtonLabel",
+    "en": "Back",
+    "current_pl": "powrót",
+    "issue": "Lowercase first letter for a button label.",
+    "suggested_pl": "Powrót"
+  },
+  {
+    "key": "global.emptyTableDescription",
+    "en": "We couldn't find any items. Try adjusting your search terms or filters.",
+    "current_pl": "Nie mogliśmy znaleźć żadnych przedmiotów. Spróbuj dostosować wyszukiwane hasła lub filtry.",
+    "issue": "'przedmiotów' means physical objects. In a software UI context 'elementów' is the correct word.",
+    "suggested_pl": "Nie mogliśmy znaleźć żadnych elementów. Spróbuj dostosować wyszukiwane hasła lub filtry."
+  },
+  {
+    "key": "global.emptyTableNoSearchResultsDescription",
+    "en": "We couldn't find any items. Try adjusting your search terms or filters.",
+    "current_pl": "Nie mogliśmy znaleźć żadnych przedmiotów. Spróbuj dostosować wyszukiwane hasła lub filtry.",
+    "issue": "'przedmiotów' means physical objects. Should be 'elementów'.",
+    "suggested_pl": "Nie mogliśmy znaleźć żadnych elementów. Spróbuj dostosować wyszukiwane hasła lub filtry."
+  },
+  {
+    "key": "global.unsavedChangesDialogMessage",
+    "en": "Are you sure you want to close this dialog? Your input will be lost.",
+    "current_pl": "Czy na pewno chcesz zamknąć to okno dialogowe? Twój wkład zostanie utracony.",
+    "issue": "'Twój wkład' means 'your contribution'. 'Your input' in UI context should be 'Wprowadzone dane'.",
+    "suggested_pl": "Czy na pewno chcesz zamknąć to okno dialogowe? Wprowadzone dane zostaną utracone."
+  },
+  {
+    "key": "home.headingDay",
+    "en": "Good day, {{ name }} 👋",
+    "current_pl": "Dzień dobry {{ name }} 👋",
+    "issue": "Missing comma after the greeting, before the name.",
+    "suggested_pl": "Dzień dobry, {{ name }} 👋"
+  },
+  {
+    "key": "home.headingEvening",
+    "en": "Good evening, {{ name }} 👋",
+    "current_pl": "Dobry wieczór {{ name }} 👋",
+    "issue": "Missing comma after the greeting, before the name.",
+    "suggested_pl": "Dobry wieczór, {{ name }} 👋"
+  },
+  {
+    "key": "home.headingMorning",
+    "en": "Good morning, {{ name }} 👋",
+    "current_pl": "Dzień dobry {{ name }} 👋",
+    "issue": "Missing comma after the greeting, before the name.",
+    "suggested_pl": "Dzień dobry, {{ name }} 👋"
+  },
+  {
+    "key": "megaMenu.addUserGroupsModalButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation: 'user groups' translated as 'members'.",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "megaMenu.addUserGroupsModalHeading",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation: 'user groups' translated as 'members'.",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "megaMenu.collapseMainItemLabel",
+    "en": "Collapse",
+    "current_pl": "Upadek",
+    "issue": "'Upadek' means 'downfall/ruin'. For collapsing a UI element the correct term is 'Zwiń'.",
+    "suggested_pl": "Zwiń"
+  },
+  {
+    "key": "megaMenu.detailsMainItemPublishTagLabel",
+    "en": "Publish",
+    "current_pl": "Publikowania",
+    "issue": "Wrong grammatical form: genitive of a gerund instead of imperative.",
+    "suggested_pl": "Opublikuj"
+  },
+  {
+    "key": "megaMenu.detailsPublishMainItemSwitchDescription",
+    "en": "Publish navigation item",
+    "current_pl": "Otwórz w przeglądarce urządzenia",
+    "issue": "Completely wrong translation: 'Open in device browser' instead of 'Publish navigation item'.",
+    "suggested_pl": "Opublikuj element nawigacji"
+  },
+  {
+    "key": "megaMenu.detailsVisibilityAccordionAddUserGroupsButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation: 'user groups' translated as 'members'.",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "megaMenu.detailsVisibilityAccordionKnowledgeBaseLink",
+    "en": "Knowledge Base",
+    "current_pl": "Adres URL zostanie otwarty w nowej karcie przeglądarki urządzenia.",
+    "issue": "Completely wrong translation.",
+    "suggested_pl": "Bazie wiedzy"
+  },
+  {
+    "key": "megaMenu.maxItemCountTooltip",
+    "en": "You have added {{count}} items and can add up to 20",
+    "current_pl": "Dodałeś {{count}} przedmiotów i możesz dodać do 20",
+    "issue": "'Przedmiotów' means physical objects. Should be 'elementów'.",
+    "suggested_pl": "Dodałeś {{count}} elementów i możesz dodać maksymalnie 20"
+  },
+  {
+    "key": "megaMenu.userGroupFilterClearButtonLabel",
+    "en": "Clear filter",
+    "current_pl": "Wyraźny filtr",
+    "issue": "'Wyraźny' means 'clear/distinct' (adjective), not the action 'to clear'.",
+    "suggested_pl": "Wyczyść filtr"
+  },
+  {
+    "key": "pages.membersTableRowMenuLabel",
+    "en": "Member options",
+    "current_pl": "Opcje prętów",
+    "issue": "'prętów' means 'of bars/rods'. Should be 'Opcje członka'.",
+    "suggested_pl": "Opcje członka"
+  },
+  {
+    "key": "pages.pageActivationNotificationDescription",
+    "en": "This page is not activated yet. Activate it to make it visible for the selected members.",
+    "current_pl": "Ta strona nie jest jeszcze aktywowana. Aktywuj go, aby był widoczny dla wybranych członków.",
+    "issue": "Wrong pronoun gender: 'go' and 'widoczny' are masculine, but 'strona' is feminine. Should be 'ją' and 'widoczna'.",
+    "suggested_pl": "Ta strona nie jest jeszcze aktywowana. Aktywuj ją, aby była widoczna dla wybranych członków."
+  },
+  {
+    "key": "pages.pageAddUserGroupsButtonLabel",
+    "en": "Add user groups",
+    "current_pl": "Dodaj członków",
+    "issue": "Mistranslation: 'user groups' translated as 'members'.",
+    "suggested_pl": "Dodaj grupy użytkowników"
+  },
+  {
+    "key": "pages.pagesTableLabel",
+    "en": "Pages",
+    "current_pl": "Stron",
+    "issue": "Wrong case: 'Stron' is genitive plural, should be nominative 'Strony'.",
+    "suggested_pl": "Strony"
+  },
+  {
+    "key": "pages.removeUserGroupToast",
+    "en": "User group removed.",
+    "current_pl": "Członek usunięty",
+    "issue": "Mistranslation: 'Członek usunięty' means 'Member removed', not 'User group removed'.",
+    "suggested_pl": "Grupa użytkowników usunięta."
+  },
+  {
+    "key": "people.authButtonCollapse",
+    "en": "Collapse",
+    "current_pl": "Upadek",
+    "issue": "'Upadek' means 'downfall'. For collapsing a UI element use 'Zwiń'.",
+    "suggested_pl": "Zwiń"
+  },
+  {
+    "key": "people.authRemovalDialogRemoveProviderDescription",
+    "en": "Are you sure you want to remove {{ name }} from this user?",
+    "current_pl": "Czy na pewno chcesz usunąć adres {{ name }} tego użytkownika?",
+    "issue": "Added the word 'adres' (address) which is not in the original.",
+    "suggested_pl": "Czy na pewno chcesz usunąć {{ name }} od tego użytkownika?"
+  },
+  {
+    "key": "people.inviteCodeDateTimeSeparator",
+    "en": "at",
+    "current_pl": "na",
+    "issue": "In date/time context 'at' for time should be 'o' (o godzinie), not 'na'.",
+    "suggested_pl": "o"
+  },
+  {
+    "key": "people.inviteCodeDescriptionActive",
+    "en": "Code generated on {{date}} not redeemed. Expires {{daysText}}.",
+    "current_pl": "Kod wygenerowany na stronie {{date}} nie został wykorzystany. Wygasa {{daysText}}.",
+    "issue": "'na stronie {{date}}' means 'on page {{date}}'. Wrong preposition.",
+    "suggested_pl": "Kod wygenerowany {{date}} nie został wykorzystany. Wygasa {{daysText}}."
+  },
+  {
+    "key": "people.inviteCodeStatusNotRedeemed",
+    "en": "Not redeemed",
+    "current_pl": "Nie wykupiony",
+    "issue": "'Nie wykupiony' wrong context. For unused invite code: 'Niezrealizowany'.",
+    "suggested_pl": "Niezrealizowany"
+  },
+  {
+    "key": "people.inviteCodeStatusRedeemed",
+    "en": "Redeemed",
+    "current_pl": "Odkupione",
+    "issue": "'Odkupione' means 'redeemed' in religious sense. For a code, use 'Zrealizowany'.",
+    "suggested_pl": "Zrealizowany"
+  },
+  {
+    "key": "people.postOnBehalfDeleteAssignmentConfirmationDialogLabel",
+    "en": "Delete assignment?",
+    "current_pl": "Delete assignment?",
+    "issue": "Untranslated: left in English.",
+    "suggested_pl": "Usunąć przypisanie?"
+  },
+  {
+    "key": "people.postOnBehalfDeleteAssignmentsConfirmationDialogLabel",
+    "en": "Delete {{ count }} assignment(s)?",
+    "current_pl": "Usunąć {{ count }} Zadanie(a) ?",
+    "issue": "'Zadanie' means 'task', not 'assignment'. Uppercase 'Z' wrong. Extra space before '?'.",
+    "suggested_pl": "Usunąć {{ count }} przypisanie(a)?"
+  },
+  {
+    "key": "people.postOnBehalfDeleteAssignmentsSuccessToast",
+    "en": "{{ count }} assignment(s) successfully deleted.",
+    "current_pl": "{{ count }} Zadania zostały pomyślnie usunięte.",
+    "issue": "'Zadania' means 'tasks', not 'assignments'. Uppercase 'Z' wrong after variable.",
+    "suggested_pl": "{{ count }} przypisań zostało pomyślnie usuniętych."
+  },
+  {
+    "key": "people.postOnBehalfTableDeleteManyButtonLabel",
+    "en": "Delete {{ count }} selected assignment(s)",
+    "current_pl": "Usunąć {{ count }} Wybrane zadania",
+    "issue": "'zadania' means 'tasks', not 'assignments'. Uppercase 'W' wrong.",
+    "suggested_pl": "Usuń {{ count }} wybranych przypisań"
+  },
+  {
+    "key": "people.postOnBehalfTableLabel",
+    "en": "Post on behalf assigments",
+    "current_pl": "Wysyłaj w imieniu przysłów",
+    "issue": "'przysłów' means 'proverbs'. Completely wrong.",
+    "suggested_pl": "Publikowanie w imieniu – przypisania"
+  },
+  {
+    "key": "people.userAttributesEditLanguageLabel",
+    "en": "Language",
+    "current_pl": "Language",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Język"
+  },
+  {
+    "key": "people.userAttributesTableTypeCustomLabel",
+    "en": "Custom",
+    "current_pl": "Cutsom powiedział:",
+    "issue": "Completely wrong — garbled string with typo 'Cutsom' and extra text 'powiedział:' ('said:').",
+    "suggested_pl": "Niestandardowy"
+  },
+  {
+    "key": "people.userAttributesTableTypePredefinedLabel",
+    "en": "Predefined",
+    "current_pl": "Wstępnie zdefiniowanych",
+    "issue": "Wrong grammatical case — genitive plural instead of nominative.",
+    "suggested_pl": "Wstępnie zdefiniowany"
+  },
+  {
+    "key": "security.ApiClientsBatchDeactivateModalSecondaryButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "security.ApiClientsBatchDeleteModalSecondaryButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "security.ApiClientsBatchDeletedToast",
+    "en": "{{ total }} API clients deleted",
+    "current_pl": "{{ total }} Klienci API usunęli",
+    "issue": "'usunęli' means 'they deleted' (active past tense). Should be passive form.",
+    "suggested_pl": "{{ total }} klientów API zostało usuniętych"
+  },
+  {
+    "key": "security.ApiClientsCreateModalSecondaryButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "security.ApiClientsDeleteModalSecondaryButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "security.ApiClientsDetailsClientSecretCopiedButtonLabel",
+    "en": "Copied!",
+    "current_pl": "Kopiowane!",
+    "issue": "'Kopiowane' means 'being copied' (present). Should be 'Skopiowano!'.",
+    "suggested_pl": "Skopiowano!"
+  },
+  {
+    "key": "security.ApiClientsDetailsContextMenuButtonLabel",
+    "en": "Open API client actions menu",
+    "current_pl": "Menu akcji klienta Open API",
+    "issue": "'Open' interpreted as product name 'Open API' instead of verb 'Otwórz'.",
+    "suggested_pl": "Otwórz menu akcji klienta API"
+  },
+  {
+    "key": "security.authEventsTableClientColumnLabel",
+    "en": "Client",
+    "current_pl": "Klienta",
+    "issue": "Genitive case instead of nominative for a column header.",
+    "suggested_pl": "Klient"
+  },
+  {
+    "key": "security.authEventsTableUserColumnLabel",
+    "en": "User",
+    "current_pl": "Użytkownika",
+    "issue": "Genitive case instead of nominative for a column header.",
+    "suggested_pl": "Użytkownik"
+  },
+  {
+    "key": "security.scimApiTokenCopiedButtonLabel",
+    "en": "Copied!",
+    "current_pl": "Kopiowane!",
+    "issue": "Wrong form. Should be 'Skopiowano!'.",
+    "suggested_pl": "Skopiowano!"
+  },
+  {
+    "key": "security.scimBaseUrlCopiedButtonLabel",
+    "en": "Copied!",
+    "current_pl": "Kopiowane!",
+    "issue": "Wrong form. Should be 'Skopiowano!'.",
+    "suggested_pl": "Skopiowano!"
+  },
+  {
+    "key": "security.scimRegenerateTokenDialogPrimaryButtonLabel",
+    "en": "Regenerate Token",
+    "current_pl": "Żeton regeneracji",
+    "issue": "'Żeton' means 'chip/token' (casino chip). Should be a verb imperative.",
+    "suggested_pl": "Wygeneruj ponownie token"
+  },
+  {
+    "key": "serverErrorCode.FEATURE_DISABLED",
+    "en": "Feature not enabled",
+    "current_pl": "Przełącznik funkcji z TASKS_ENABLED jest wyłączony",
+    "issue": "Contains developer-facing technical detail (TASKS_ENABLED) not suitable for users.",
+    "suggested_pl": "Funkcja nie jest włączona"
+  },
+  {
+    "key": "serverErrorCode.INVALID_DUE_DATE",
+    "en": "Due date must be in the future",
+    "current_pl": "Termin płatności musi przypadać w przyszłości",
+    "issue": "'Termin płatności' means 'payment due date' (financial). Should be 'Termin'.",
+    "suggested_pl": "Termin musi przypadać w przyszłości"
+  },
+  {
+    "key": "serverErrorCode.MAX_LENGTH_EXCEEDED",
+    "en": "Illegal length of a property",
+    "current_pl": "Nielegalna długość nieruchomości",
+    "issue": "'nieruchomości' means 'real estate'. Should be 'właściwości' (software property).",
+    "suggested_pl": "Niedozwolona długość właściwości"
+  },
+  {
+    "key": "settings.aiEditSuggestionModalLabel",
+    "en": "Edit suggestion",
+    "current_pl": "Propozycja edycji",
+    "issue": "Mistranslation: 'Propozycja edycji' means 'Proposal of editing', not 'Edit suggestion'.",
+    "suggested_pl": "Edytuj sugestię"
+  },
+  {
+    "key": "settings.aiNameInputLabel",
+    "en": "Assistant name",
+    "current_pl": "Nazwisko asystenta",
+    "issue": "'Nazwisko' means 'surname'. Should be 'Nazwa'.",
+    "suggested_pl": "Nazwa asystenta"
+  },
+  {
+    "key": "settings.aiSuggestionItemDragHandleLabel",
+    "en": "Move suggestion",
+    "current_pl": "Propozycja przeniesienia",
+    "issue": "Mistranslation: 'Proposal of moving' instead of action 'Move suggestion'.",
+    "suggested_pl": "Przenieś sugestię"
+  },
+  {
+    "key": "settings.aiSuggestionItemEditButtonLabel",
+    "en": "Edit suggestion",
+    "current_pl": "Propozycja edycji",
+    "issue": "Mistranslation: 'Proposal of editing' instead of action 'Edit suggestion'.",
+    "suggested_pl": "Edytuj sugestię"
+  },
+  {
+    "key": "settings.aiTriggerDeleteModalKeepButtonLabel",
+    "en": "Keep the trigger",
+    "current_pl": "Zachowaj spust",
+    "issue": "'spust' means 'gun trigger', not software trigger. Should be 'wyzwalacz'.",
+    "suggested_pl": "Zachowaj wyzwalacz"
+  },
+  {
+    "key": "settings.aiTriggersStatusInactiveLabel",
+    "en": "Inactive",
+    "current_pl": "nieaktywny",
+    "issue": "Lowercase first letter, inconsistent with 'Aktywny'.",
+    "suggested_pl": "Nieaktywny"
+  },
+  {
+    "key": "settings.assignChannelsModalCloseButtonLabel",
+    "en": "Close assignment",
+    "current_pl": "Zamknij zadanie",
+    "issue": "'zadanie' means 'task', not 'assignment' in this context.",
+    "suggested_pl": "Zamknij przypisywanie"
+  },
+  {
+    "key": "settings.assignChannelsModalNextButtonLabel",
+    "en": "Next ({{ count }} selected)",
+    "current_pl": "Zaznaczono kolejnych ({{ count }} )",
+    "issue": "Mistranslation: meaning changed. Should be 'Dalej ({{ count }} zaznaczonych)'.",
+    "suggested_pl": "Dalej ({{ count }} zaznaczonych)"
+  },
+  {
+    "key": "settings.brandingBannerImagePreviewMobileTabLabel",
+    "en": "Mobile",
+    "current_pl": "Telefonia komórkowa",
+    "issue": "'Telefonia komórkowa' means 'mobile telephony' (industry term).",
+    "suggested_pl": "Mobilny"
+  },
+  {
+    "key": "settings.brandingSettingsAssetsHeading",
+    "en": "Assets",
+    "current_pl": "Aktywów",
+    "issue": "Wrong case — genitive singular instead of nominative for a heading.",
+    "suggested_pl": "Zasoby"
+  },
+  {
+    "key": "settings.brandingSettingsCompanyLogoUploadDescription",
+    "en": "The image needs to have the file format .png. It should fill the entire image frame and have a transparent background. There is no fixed aspect ratio, but the resolution needs to be at least 216 pixels on one side.",
+    "current_pl": "Dozwolone są tylko pliki *.png. Obraz musi mieć co najmniej 366 x 72 piksele.",
+    "issue": "Polish text specifies different dimensions (366x72px) than English (at least 216 pixels on one side). Full description about transparent background missing.",
+    "suggested_pl": "Obraz musi mieć format .png. Powinien wypełniać cały obszar ramki i mieć przezroczyste tło. Nie ma ustalonych proporcji, ale rozdzielczość musi wynosić co najmniej 216 pikseli po jednej stronie."
+  },
+  {
+    "key": "settings.brandingSettingsResetDescription",
+    "en": "If you reset the branding, all assets and colors will be permanently reset to the default values of Flip. This won't affect the branding settings of the user groups.",
+    "current_pl": "Jeśli zresetujesz branding, wszystkie zasoby i kolory zostaną trwale zresetowane do domyślnych wartości Odwróć. Nie wpłynie to na ustawienia znakowania grup użytkowników.",
+    "issue": "'Flip' (brand name) mistranslated as 'Odwróć'.",
+    "suggested_pl": "Jeśli zresetujesz branding, wszystkie zasoby i kolory zostaną trwale zresetowane do domyślnych wartości Flip. Nie wpłynie to na ustawienia znakowania grup użytkowników."
+  },
+  {
+    "key": "settings.brandingSettingsTitle",
+    "en": "Branding",
+    "current_pl": "Marki",
+    "issue": "'Marki' means 'Brands', not 'Branding'.",
+    "suggested_pl": "Branding"
+  },
+  {
+    "key": "settings.createTriggerModalActionTriggerFlipFlow",
+    "en": "Trigger Flip Flow",
+    "current_pl": "Trigger Flip Flow",
+    "issue": "Left untranslated. 'Trigger' should be translated.",
+    "suggested_pl": "Uruchom Flip Flow"
+  },
+  {
+    "key": "settings.createTriggerModalEmptyStateText",
+    "en": "Actions are structured responses your AI Assistant follows",
+    "current_pl": "Akcje są ustrukturyzowanymi odpowiedziami asystenta AI w następujący sposób",
+    "issue": "Added 'w następujący sposób' ('in the following way') which is not in the source. Sentence is incomplete.",
+    "suggested_pl": "Akcje to ustrukturyzowane odpowiedzi, których przestrzega Twój asystent AI"
+  },
+  {
+    "key": "settings.deactivateMenuItemUserGroupModalCancelButtonLabel",
+    "en": "Cancel",
+    "current_pl": "anuluj",
+    "issue": "Lowercase first letter.",
+    "suggested_pl": "Anuluj"
+  },
+  {
+    "key": "settings.integrationsTitle",
+    "en": "Integrations",
+    "current_pl": "Integrations",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Integracje"
+  },
+  {
+    "key": "settings.languagePLLabel",
+    "en": "Polish (pl)",
+    "current_pl": "Polish (pl)",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Polski (pl)"
+  },
+  {
+    "key": "settings.languageUKLabel",
+    "en": "Ukranian (uk)",
+    "current_pl": "Ukranian (uk)",
+    "issue": "Untranslated. Also misspelled in English ('Ukranian' vs 'Ukrainian').",
+    "suggested_pl": "Ukraiński (uk)"
+  },
+  {
+    "key": "settings.languageZH-CNLabel",
+    "en": "Chinese - Simplified (zh-CD)",
+    "current_pl": "Chiński - uproszczony (zh-CD)",
+    "issue": "Wrong language code 'zh-CD' should be 'zh-CN'. Note: same bug in English source.",
+    "suggested_pl": "Chiński - uproszczony (zh-CN)"
+  },
+  {
+    "key": "settings.menuItemDetailsDrawerMobileDisplayOptionLabel",
+    "en": "Mobile",
+    "current_pl": "Telefonia komórkowa",
+    "issue": "'Telefonia komórkowa' means 'mobile telephony'.",
+    "suggested_pl": "Mobilny"
+  },
+  {
+    "key": "settings.menuItemDetailsDrawerVisibilityOptionsHeading",
+    "en": "Who is allowed to see this menu item?",
+    "current_pl": "Kto może wyświetlać tę pozycje menu?",
+    "issue": "Grammar error — 'pozycje' should be 'pozycję' (accusative singular).",
+    "suggested_pl": "Kto może wyświetlać tę pozycję menu?"
+  },
+  {
+    "key": "settings.menuItemForUserGroupSelectedMenuItemForDragAndDrop",
+    "en": "Select menu item {{name)) for drag and drop",
+    "current_pl": "Wybierz pozycję menu {{name)) do przeciągania i upuszczania",
+    "issue": "Template syntax broken: '))' instead of '}}'. Note: same bug in English source.",
+    "suggested_pl": "Wybierz pozycję menu {{name}} do przeciągania i upuszczania"
+  },
+  {
+    "key": "settings.menuItemUserGroupCreateActivatedInfoText",
+    "en": "If selected, the menu item will be created activated and is immediately visible for the selected user group and its subgroups.",
+    "current_pl": "Jeśli ta opcja zostanie wybrana, zostanie utworzony aktywowany i będzie natychmiast widoczny dla wybranej grupy użytkowników i jej podgrup.",
+    "issue": "Subject 'element menu' is missing. Sentence is grammatically broken.",
+    "suggested_pl": "Jeśli ta opcja zostanie wybrana, pozycja menu zostanie utworzona jako aktywowana i będzie natychmiast widoczna dla wybranej grupy użytkowników i jej podgrup."
+  },
+  {
+    "key": "settings.menuItemUserGroupsFlipItemDetailsDrawerLabel",
+    "en": "Flip menu items details",
+    "current_pl": "Odwróć szczegóły pozycji Flip",
+    "issue": "'Flip' (brand name) mistranslated as 'Odwróć' (turn over).",
+    "suggested_pl": "Szczegóły pozycji menu Flip"
+  },
+  {
+    "key": "settings.menuItemUserGroupsFlipItemsHeading",
+    "en": "Flip menu items",
+    "current_pl": "Odwracanie pozycji Flip",
+    "issue": "'Flip' (brand name) mistranslated as 'Odwracanie' (flipping).",
+    "suggested_pl": "Pozycje menu Flip"
+  },
+  {
+    "key": "settings.menuItemsFilterUserLabel",
+    "en": "User",
+    "current_pl": "Użytkownika",
+    "issue": "Genitive case instead of nominative for a label.",
+    "suggested_pl": "Użytkownik"
+  },
+  {
+    "key": "settings.menuItemsForUserGroupEmptyUserGroupInfo",
+    "en": "No menu item in this user group.",
+    "current_pl": "Brak wyników.",
+    "issue": "Mistranslation: 'Brak wyników' means 'No results found'. Different message.",
+    "suggested_pl": "Brak pozycji menu w tej grupie użytkowników."
+  },
+  {
+    "key": "settings.orgSettingsReportCommentsCheckboxLabel",
+    "en": "Report comments",
+    "current_pl": "Zgłoś uwagi",
+    "issue": "'uwagi' means 'remarks/notes', not 'comments'.",
+    "suggested_pl": "Zgłaszaj komentarze"
+  },
+  {
+    "key": "settings.orgSettingsReportContentHeading",
+    "en": "Report content",
+    "current_pl": "Treść raportu",
+    "issue": "'Treść raportu' means 'Contents of the report'. Should be 'Zgłaszanie treści'.",
+    "suggested_pl": "Zgłaszanie treści"
+  },
+  {
+    "key": "settings.orgSettingsReportPostCommentsCheckboxLabel",
+    "en": "Enable report comments",
+    "current_pl": "Włączanie komentarzy do raportu",
+    "issue": "Means 'Adding comments to a report', not 'Enable the report comments feature'.",
+    "suggested_pl": "Włącz zgłaszanie komentarzy"
+  },
+  {
+    "key": "settings.orgSettingsReportPostCommentsHeading",
+    "en": "Report Content",
+    "current_pl": "Treść raportu",
+    "issue": "Same as orgSettingsReportContentHeading. 'Treść raportu' means 'Contents of the report'.",
+    "suggested_pl": "Zgłaszanie treści"
+  },
+  {
+    "key": "settings.orgSettingsReportPostCommentsRemoveReceiverButtonLabel",
+    "en": "Remove receiver",
+    "current_pl": "Usuń odbiornik",
+    "issue": "'Odbiornik' means a technical device receiver. For email recipient, use 'odbiorcę'.",
+    "suggested_pl": "Usuń odbiorcę"
+  },
+  {
+    "key": "settings.triggerConditionLanguageEL",
+    "en": "Greek",
+    "current_pl": "Grek",
+    "issue": "'Grek' means 'a Greek person'. The language is 'Grecki'.",
+    "suggested_pl": "Grecki"
+  },
+  {
+    "key": "settings.triggerConditionLanguageEN",
+    "en": "English",
+    "current_pl": "English",
+    "issue": "Untranslated — left in English.",
+    "suggested_pl": "Angielski"
+  },
+  {
+    "key": "settings.triggerConditionLanguageMK",
+    "en": "Macedonian",
+    "current_pl": "Macedońska",
+    "issue": "Feminine form. Language names use masculine: 'Macedoński'.",
+    "suggested_pl": "Macedoński"
+  },
+  {
+    "key": "settings.triggerModalWriteDescription",
+    "en": "Writing description",
+    "current_pl": "Opis pisania",
+    "issue": "'Opis pisania' means 'description of writing'. Should be 'Pisanie opisu'.",
+    "suggested_pl": "Pisanie opisu"
+  },
+  {
+    "key": "settings.triggerUpdatedToast",
+    "en": "Trigger Updated",
+    "current_pl": "Aktualizacja wyzwalacza",
+    "issue": "Noun form for a toast instead of completed action.",
+    "suggested_pl": "Zaktualizowano wyzwalacz"
+  },
+  {
+    "key": "userManagement.userCreateUserPasswordHeading",
+    "en": "Credentials",
+    "current_pl": "Referencje",
+    "issue": "'Referencje' means 'references'. 'Credentials' should be 'Dane logowania'.",
+    "suggested_pl": "Dane logowania"
+  },
+  {
+    "key": "userManagement.userEditPasswordMinCharactersLabel",
+    "en": "{{ count }} characters",
+    "current_pl": "{{ count }} Znaków",
+    "issue": "Uppercase 'Z' wrong after variable.",
+    "suggested_pl": "{{ count }} znaków"
+  },
+  {
+    "key": "userManagement.userEditPasswordUpperCaseRequiredLabel",
+    "en": "An uppercase character",
+    "current_pl": "Wielkie litery",
+    "issue": "'Wielkie litery' is plural. Requirement is singular: 'Wielka litera'.",
+    "suggested_pl": "Wielka litera"
+  }
+]

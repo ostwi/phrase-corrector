@@ -1,0 +1,29 @@
+node_modules
+
+# Output
+/build
+/.svelte-kit
+
+# Database (persistent volume in prod, local file in dev)
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local translation dumps (input data, not source)
+suggestions/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*

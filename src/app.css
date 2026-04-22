@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* M3 Primary — Teal */
+  --color-primary: #006D5B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #70F7DE;
+  --color-on-primary-container: #002019;
+  --color-primary-hover: #1A7D6B;
+
+  /* M3 Secondary — Muted Teal */
+  --color-secondary: #4A635C;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #CCE8E0;
+  --color-on-secondary-container: #062019;
+
+  /* M3 Tertiary — Warm Slate */
+  --color-tertiary: #436277;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #C7E7FF;
+  --color-on-tertiary-container: #001E2E;
+
+  /* M3 Surface System — Cool mint tones */
+  --color-surface: #FBFDFB;
+  --color-surface-dim: #D9DDD9;
+  --color-surface-bright: #F6FBF7;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2FAF7;
+  --color-surface-container: #EDF7F3;
+  --color-surface-container-high: #E6F0EC;
+  --color-surface-container-highest: #E0E9E6;
+  --color-on-surface: #191C1B;
+  --color-on-surface-variant: #3F4945;
+  --color-inverse-surface: #2E3130;
+  --color-inverse-on-surface: #EFF1EF;
+
+  /* M3 Outline */
+  --color-outline: #6F7975;
+  --color-outline-variant: #BFC9C4;
+
+  /* Status — Semantic */
+  --color-success: #386A20;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #B7F397;
+  --color-on-success-container: #042100;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --color-warning: #7D5700;
+  --color-warning-container: #FFDEA6;
+  --color-on-warning-container: #271900;
+
+  --color-info: #0061A4;
+  --color-info-container: #D1E4FF;
+
+  /* Elevation shadows — M3 style */
+  --shadow-elevation-0: none;
+  --shadow-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.08), 0 2px 3px rgba(0, 0, 0, 0.12);
+
+  /* Border Radius — M3 shape scale */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+}
+
+/* Base styles */
+html {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* Subtle noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* Focus visible ring — M3 style */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Transition defaults */
+* {
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
