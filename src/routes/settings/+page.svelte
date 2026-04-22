@@ -11,15 +11,6 @@
 	let testing = $state(false);
 	let connectionStatus = $state<'unknown' | 'success' | 'error'>('unknown');
 
-	// New project form
-	let newProjectId = $state('');
-	let newProjectName = $state('');
-	let showNewProjectForm = $state(false);
-
-	// New language form
-	let addingLanguageTo = $state<string | null>(null);
-	let newLanguageCode = $state('');
-
 	// Phrase project mapping
 	let phraseProjects = $state<{ id: string; name: string }[]>([]);
 	let phraseLocales = $state<Record<string, { id: string; name: string; code: string }[]>>({});
@@ -42,11 +33,6 @@
 			loadPhraseProjects();
 		}
 	});
-
-	// Derived: available languages for selected import project
-	const importProjectLocales = $derived(
-		data.projects.find((p: ProjectWithLocales) => p.id === importProject)?.locales ?? []
-	);
 
 	// Clear suggestions
 	let clearProject = $state('');
@@ -108,29 +94,6 @@
 		} catch { /* silent */ }
 	}
 
-	async function createProject() {
-		if (!newProjectId || !newProjectName) return;
-		try {
-			const res = await fetch('/api/projects', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ id: newProjectId, name: newProjectName })
-			});
-			if (!res.ok) {
-				const err = (await res.json()) as { message?: string };
-				addToast(err.message || 'Failed to create project', 'error');
-				return;
-			}
-			addToast(`Project "${newProjectName}" created`, 'success');
-			newProjectId = '';
-			newProjectName = '';
-			showNewProjectForm = false;
-			await invalidateAll();
-		} catch {
-			addToast('Failed to create project', 'error');
-		}
-	}
-
 	async function renameProject(oldId: string, currentName: string) {
 		const newId = prompt('New project slug (ID):', oldId);
 		if (!newId || newId === oldId) return;
@@ -174,19 +137,6 @@
 		await invalidateAll();
 	}
 
-	async function addLanguage(projectId: string) {
-		if (!newLanguageCode) return;
-		await fetch(`/api/projects/${projectId}/locales`, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ language: newLanguageCode.toLowerCase() })
-		});
-		addToast(`Language "${newLanguageCode}" added`, 'success');
-		newLanguageCode = '';
-		addingLanguageTo = null;
-		await invalidateAll();
-	}
-
 	async function removeLanguage(projectId: string, language: string) {
 		if (!confirm(`Remove "${language}" from this project? All suggestions for this language will be deleted.`)) return;
 		await fetch(`/api/projects/${projectId}/locales`, {
@@ -218,6 +168,8 @@
 		const input = e.target as HTMLInputElement;
 		importFile = input.files?.[0] ?? null;
 		filenameWarning = '';
+		importProject = '';
+		importLanguage = '';
 
 		if (!importFile) return;
 
@@ -227,23 +179,13 @@
 			return;
 		}
 
-		const matchedProject = data.projects.find(
-			(p: ProjectWithLocales) => p.id === parsed.project
-		);
-
-		if (matchedProject) {
-			importProject = matchedProject.id;
-			importLanguage = parsed.language;
-		} else {
-			importProject = '';
-			importLanguage = '';
-			filenameWarning = `Project "${parsed.project}" not found. Create it in the Projects section above.`;
-		}
+		importProject = parsed.project;
+		importLanguage = parsed.language;
 	}
 
 	async function handleImport() {
-		if (!importProject || !importLanguage || !importFile) {
-			addToast('Select project, language, and file', 'error');
+		if (!importFile || !importProject || !importLanguage) {
+			addToast('Select a file named project_language.json', 'error');
 			return;
 		}
 		importing = true;
@@ -391,54 +333,12 @@
 
 	<!-- ─── Projects ─── -->
 	<div class="bg-surface-container-low rounded-[var(--radius-lg)] shadow-[var(--shadow-elevation-1)] overflow-hidden">
-		<div class="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between">
-			<div>
-				<h2 class="text-base font-semibold text-on-surface">Projects</h2>
-				<p class="text-xs text-on-surface-variant mt-0.5">Configure projects and their Phrase mappings</p>
-			</div>
-			<button
-				onclick={() => showNewProjectForm = !showNewProjectForm}
-				class="px-4 py-2 rounded-[var(--radius-full)] text-sm font-medium bg-primary text-on-primary hover:bg-primary-hover transition-all"
-			>
-				+ Add Project
-			</button>
+		<div class="px-6 py-4 border-b border-outline-variant/30">
+			<h2 class="text-base font-semibold text-on-surface">Projects</h2>
+			<p class="text-xs text-on-surface-variant mt-0.5">Configure Phrase mappings for projects. New projects appear automatically when you import a file.</p>
 		</div>
 
 		<div class="p-6 space-y-6">
-			<!-- New project form -->
-			{#if showNewProjectForm}
-				<div class="p-4 bg-surface-container rounded-[var(--radius-md)] space-y-3">
-					<div class="grid grid-cols-2 gap-3">
-						<div>
-							<label for="new-project-id" class="text-xs font-medium text-on-surface-variant mb-1 block">Slug (ID)</label>
-							<input
-								id="new-project-id"
-								bind:value={newProjectId}
-								placeholder="e.g. console"
-								class="w-full px-3 py-2 bg-surface-container-highest rounded-[var(--radius-sm)] text-sm border border-outline-variant/50 outline-none focus:border-primary"
-							/>
-						</div>
-						<div>
-							<label for="new-project-name" class="text-xs font-medium text-on-surface-variant mb-1 block">Display Name</label>
-							<input
-								id="new-project-name"
-								bind:value={newProjectName}
-								placeholder="e.g. Console"
-								class="w-full px-3 py-2 bg-surface-container-highest rounded-[var(--radius-sm)] text-sm border border-outline-variant/50 outline-none focus:border-primary"
-							/>
-						</div>
-					</div>
-					<div class="flex gap-2">
-						<button onclick={createProject} class="px-4 py-2 rounded-[var(--radius-full)] text-sm font-medium bg-primary text-on-primary hover:bg-primary-hover transition-all">
-							Create
-						</button>
-						<button onclick={() => showNewProjectForm = false} class="px-4 py-2 rounded-[var(--radius-full)] text-sm font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors">
-							Cancel
-						</button>
-					</div>
-				</div>
-			{/if}
-
 			<!-- Project list -->
 			{#each data.projects as project (project.id)}
 				<div class="border border-outline-variant/30 rounded-[var(--radius-md)] overflow-hidden">
@@ -481,26 +381,9 @@
 
 						<!-- Languages -->
 						<div>
-							<div class="flex items-center justify-between mb-2">
+							<div class="mb-2">
 								<span class="text-xs font-medium text-on-surface-variant">Languages</span>
-								<button
-									onclick={() => { addingLanguageTo = addingLanguageTo === project.id ? null : project.id; newLanguageCode = ''; }}
-									class="text-xs text-primary font-medium hover:text-primary-hover transition-colors"
-								>
-									+ Add Language
-								</button>
 							</div>
-
-							{#if addingLanguageTo === project.id}
-								<div class="flex gap-2 mb-2">
-									<input
-										bind:value={newLanguageCode}
-										placeholder="e.g. pl, de, fr"
-										class="flex-1 px-3 py-1.5 bg-surface-container-highest rounded-[var(--radius-sm)] text-sm border border-outline-variant/50 outline-none focus:border-primary"
-									/>
-									<button onclick={() => addLanguage(project.id)} class="px-3 py-1.5 rounded-[var(--radius-full)] text-xs font-medium bg-primary text-on-primary">Add</button>
-								</div>
-							{/if}
 
 							{#if project.locales.length === 0}
 								<p class="text-xs text-on-surface-variant/60 italic">No languages configured</p>
@@ -537,7 +420,7 @@
 					</div>
 				</div>
 			{:else}
-				<p class="text-sm text-on-surface-variant text-center py-4">No projects yet. Click "Add Project" to get started.</p>
+				<p class="text-sm text-on-surface-variant text-center py-4">No projects yet — import a JSON file below to get started.</p>
 			{/each}
 		</div>
 	</div>
@@ -560,7 +443,8 @@
 					class="w-full px-4 py-2.5 bg-surface-container-highest rounded-[var(--radius-md)] text-sm border border-outline-variant/50 outline-none file:mr-3 file:px-3 file:py-1 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-primary file:text-on-primary cursor-pointer"
 				/>
 				<p class="text-xs text-on-surface-variant mt-1">
-					Name file as <code class="font-mono bg-surface-container-high px-1 rounded">project_language.json</code> to auto-fill fields.
+					Name file as <code class="font-mono bg-surface-container-high px-1 rounded">project_language.json</code>.
+					Project and language are created automatically on first import.
 					Expected format: <code class="font-mono bg-surface-container-high px-1 rounded">{"[{ key, en, current, issue, suggested }]"}</code>
 				</p>
 				{#if filenameWarning}
@@ -573,42 +457,16 @@
 				{/if}
 			</div>
 
-			<div class="grid grid-cols-2 gap-4">
-				<div>
-					<label for="import-project" class="text-sm font-medium text-on-surface mb-1.5 block">Project</label>
-					<select
-						id="import-project"
-						bind:value={importProject}
-						class="w-full px-4 py-2.5 bg-surface-container-highest rounded-[var(--radius-md)] text-sm border border-outline-variant/50 outline-none focus:border-primary cursor-pointer"
-					>
-						<option value="">Select project</option>
-						{#each data.projects as project}
-							<option value={project.id}>{project.name}</option>
-						{/each}
-					</select>
-				</div>
-				<div>
-					<label for="import-language" class="text-sm font-medium text-on-surface mb-1.5 block">Language</label>
-					<select
-						id="import-language"
-						bind:value={importLanguage}
-						disabled={!importProject}
-						class="w-full px-4 py-2.5 bg-surface-container-highest rounded-[var(--radius-md)] text-sm border border-outline-variant/50 outline-none focus:border-primary cursor-pointer disabled:opacity-50"
-					>
-						<option value="">Select language</option>
-						{#each importProjectLocales as locale}
-							<option value={locale.language}>{locale.language.toUpperCase()}</option>
-						{/each}
-						{#if importLanguage && !importProjectLocales.some((l: { language: string }) => l.language === importLanguage)}
-							<option value={importLanguage}>{importLanguage.toUpperCase()} (new)</option>
-						{/if}
-					</select>
-				</div>
-			</div>
+			{#if importProject && importLanguage}
+				<p class="text-xs text-on-surface-variant">
+					Project <code class="font-mono bg-surface-container-high px-1 rounded">{importProject}</code>
+					· Language <code class="font-mono bg-surface-container-high px-1 rounded">{importLanguage.toUpperCase()}</code>
+				</p>
+			{/if}
 
 			<button
 				onclick={handleImport}
-				disabled={!importProject || !importLanguage || !importFile || importing}
+				disabled={!importFile || !!filenameWarning || importing}
 				class="px-5 py-2.5 rounded-[var(--radius-full)] text-sm font-medium bg-primary text-on-primary hover:bg-primary-hover shadow-[var(--shadow-elevation-1)] transition-all disabled:opacity-50"
 			>
 				{importing ? 'Importing...' : 'Import'}

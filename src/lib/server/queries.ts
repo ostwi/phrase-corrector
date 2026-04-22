@@ -296,10 +296,10 @@ export function getProject(db: Database.Database, id: string): Project | null {
 	return (db.prepare('SELECT * FROM projects WHERE id = ?').get(id) as Project | undefined) ?? null;
 }
 
-export function createProject(db: Database.Database, id: string, name: string, phraseProjectId?: string): void {
+export function ensureProject(db: Database.Database, id: string, name: string): void {
 	db.prepare(
-		'INSERT INTO projects (id, name, phrase_project_id) VALUES (?, ?, ?)'
-	).run(id, name, phraseProjectId ?? null);
+		'INSERT OR IGNORE INTO projects (id, name) VALUES (?, ?)'
+	).run(id, name);
 }
 
 export function renameProject(db: Database.Database, oldId: string, newId: string): void {
